@@ -10,6 +10,72 @@
     },
     minCoveredMsi: 100,
     minMsi: 100,
+    mutators: {
+        "@default": true,
+        // Equivalent mutants only. Each regex matches one whole source line, for the named mutator alone, so the
+        // other mutants on that line stay live. The reason sits beside each line.
+        Assignment: {
+            ignoreSourceCodeByRegex: [
+                // Sanitizer::parse(): XmlInput rejects every DTD, so no external entity can reach libxml and the
+                // LIBXML_NO_XXE flag, like the flags it would replace, cannot change a result.
+                "\\$options \\|= LIBXML_NO_XXE;",
+            ],
+        },
+        BitwiseOr: {
+            ignoreSourceCodeByRegex: [
+                // Sanitizer::parse(): LIBXML_NONET only matters for external resources, which need a DTD that XmlInput
+                // rejects, and LIBXML_COMPACT only changes memory layout.
+                "\\$options = LIBXML_NONET \\| LIBXML_COMPACT;",
+            ],
+        },
+        DecrementInteger: {
+            ignoreSourceCodeByRegex: [
+                // Geometry::isPath(): the leading moveto always sets the argument count before it is read.
+                "\\$arguments = 2;",
+                // Geometry::isPath(): the closepath exit only saves passes; the group limit rejects the same paths.
+                "\\} elseif \\(\\$arguments === 0\\) \\{",
+                // Geometry::readNumber(): a smaller fast path sends more tokens to the exact float comparison, which
+                // returns the same result.
+                "\\|\\| \\(\\$minimum !== null && \\(\\$minimum !== 0 \\|\\| \\$sign === '-'\\)\\)",
+            ],
+        },
+        FalseValue: {
+            ignoreSourceCodeByRegex: [
+                // Sanitizer::parse(): external subsets and entity declarations need a DTD, which XmlInput rejects
+                // before parsing, so these defense-in-depth settings cannot change a result.
+                "\\$document->resolveExternals = false;",
+                "\\$document->substituteEntities = false;",
+                // Geometry::isPath(): the leading moveto always sets the arc state before it is read.
+                "\\$arc = false;",
+                // Geometry::readNumber(): see DecrementInteger; a smaller fast path returns the same result.
+                "\\$exponent = false;",
+            ],
+        },
+        GreaterThan: {
+            ignoreSourceCodeByRegex: [
+                // Geometry::readNumber(): see DecrementInteger; a smaller fast path returns the same result.
+                "\\|\\| \\$integer > 6",
+            ],
+        },
+        IfNegation: {
+            ignoreSourceCodeByRegex: [
+                // Sanitizer::parse(): see Assignment; whether LIBXML_NO_XXE is added cannot change a result.
+                "if \\(defined\\('LIBXML_NO_XXE'\\)\\) \\{",
+            ],
+        },
+        IncrementInteger: {
+            ignoreSourceCodeByRegex: [
+                // Geometry::isPath(): see DecrementInteger; the leading moveto sets the argument count.
+                "\\$arguments = 2;",
+            ],
+        },
+        LogicalAnd: {
+            ignoreSourceCodeByRegex: [
+                // Geometry::readNumber(): see DecrementInteger; a smaller fast path returns the same result.
+                "\\|\\| \\(\\$minimum !== null && \\(\\$minimum !== 0 \\|\\| \\$sign === '-'\\)\\)",
+            ],
+        },
+    },
     source: {
         directories: ["src"],
     },

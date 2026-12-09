@@ -1,0 +1,21 @@
+<?xml-stylesheet title="Harbor print proof"?>
+<?press sheet="3"?>
+<ink:svg xmlns:ink="http://www.w3.org/2000/svg" xmlns="http://www.w3.org/2000/svg"
+    xmlns:plate="urn:harbor:print" class="press-sheet" id="folio-seven"
+    aria-label="Helmsman&apos;s almanac" data-proof="scale=7 > 3">
+  <!-- The typesetter printed the words <!DOCTYPE tide-sheet> in the margin. -->
+  <ink:title>Marée <ink:registration>crop cross</ink:registration>&amp; sel</ink:title>
+  <ink:desc>Sounding <plate:margin>pencil mark</plate:margin><![CDATA[6 < 9 on <!DOCTYPE tide-sheet>]]></ink:desc>
+  <ink:g plate:stroke="silver" style="" onfocus="" href="#crop-cross">
+    <plate:rect width="9"/>
+    <ink:cropMarks><ink:circle r="6"/></ink:cropMarks>
+    <ink:g xmlns:ink="urn:harbor:print"><ink:line x2="31"/></ink:g>
+    <g xmlns=""><ink:path d="M19 2h5"/></g>
+    <ink:ellipse rx="3.5" ry="1.25" fill="url(#soundings)" stroke="teal"/>
+    <ink:polyline points="4,17 10,13 16,17 22,12" ink:stroke="red"/>
+  </ink:g>
+  <ink:image/>
+  <ink:use href="#crop-cross"/>
+  <ink:style/>
+  <?press ink="dry"?>
+</ink:svg>

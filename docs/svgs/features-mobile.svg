@@ -10,48 +10,43 @@
     <g>
         <rect class="box-bg" x="16" y="16" width="588" height="84" rx="6"/>
         <rect x="16" y="16" width="4" height="84" fill="#1f883d"/>
-        <text class="title" x="32" y="42">Best Practices</text>
-        <text class="content" x="32" y="66">PSR standards &#8226; Clean code &#8226; Documentation ready</text>
-        <text class="content" x="32" y="84">PER 3.0 + PSR-12 coding standards</text>
+        <text class="title" x="32" y="42">Static Icons</text>
+        <text class="content" x="32" y="66">Rewrites one untrusted SVG icon for inline rendering</text>
+        <text class="content" x="32" y="84">Returns the rebuilt markup, or false when the document is rejected</text>
     </g>
-
     <g>
         <rect class="box-bg" x="16" y="116" width="588" height="84" rx="6"/>
         <rect x="16" y="116" width="4" height="84" fill="#1f883d"/>
-        <text class="title" x="32" y="142">Easy Setup</text>
-        <text class="content" x="32" y="166">Quick start template &#8226; Configuration examples &#8226; Clear structure</text>
-        <text class="content" x="32" y="184">Ready-to-use project scaffolding</text>
+        <text class="title" x="32" y="142">Allowlist Policy</text>
+        <text class="content" x="32" y="166">Shapes, labels, paint and viewport rebuilt in a fresh DOM</text>
+        <text class="content" x="32" y="184">Unknown elements and foreign markup lose their entire subtree</text>
     </g>
-
     <g>
         <rect class="box-bg" x="16" y="216" width="588" height="84" rx="6"/>
         <rect x="16" y="216" width="4" height="84" fill="#1f883d"/>
-        <text class="title" x="32" y="242">GitHub Actions</text>
-        <text class="content" x="32" y="266">CI/CD workflows &#8226; Automated testing &#8226; Quality checks</text>
-        <text class="content" x="32" y="284">Super-Linter &#8226; PHPStan &#8226; ECS &#8226; Infection</text>
+        <text class="title" x="32" y="242">Bounded Input</text>
+        <text class="content" x="32" y="266">Input and output up to 256 KiB, 4,096 elements, depth 32</text>
+        <text class="content" x="32" y="284">A linear lexical pass checks the limits before the DOM is built</text>
     </g>
-
     <g>
         <rect class="box-bg" x="16" y="316" width="588" height="84" rx="6"/>
         <rect x="16" y="316" width="4" height="84" fill="#1f883d"/>
-        <text class="title" x="32" y="342">Quality Tools</text>
-        <text class="content" x="32" y="366">PHPStan Level Max &#8226; StyleCI &#8226; Super-Linter integration</text>
-        <text class="content" x="32" y="384">Mutation testing with 100% MSI requirement</text>
+        <text class="title" x="32" y="342">Hardened Parsing</text>
+        <text class="content" x="32" y="366">DTDs are rejected; external entities and network stay off</text>
+        <text class="content" x="32" y="384">The caller's libxml error mode is restored after every call</text>
     </g>
-
     <g>
         <rect class="box-bg" x="16" y="416" width="588" height="84" rx="6"/>
         <rect x="16" y="416" width="4" height="84" fill="#1f883d"/>
-        <text class="title" x="32" y="442">PHP 8.3+</text>
-        <text class="content" x="32" y="466">Modern PHP features &#8226; Type safety &#8226; Performance optimizations</text>
-        <text class="content" x="32" y="484">Multi-version CI matrix: 8.3, 8.4, 8.5</text>
+        <text class="title" x="32" y="442">Namespace Aware</text>
+        <text class="content" x="32" y="466">Prefixed SVG roots are re-emitted without a prefix</text>
+        <text class="content" x="32" y="484">Styles, scripts, links, images and event attributes are dropped</text>
     </g>
-
     <g>
         <rect class="box-bg" x="16" y="516" width="588" height="84" rx="6"/>
         <rect x="16" y="516" width="4" height="84" fill="#1f883d"/>
-        <text class="title" x="32" y="542">Testing Ready</text>
-        <text class="content" x="32" y="566">PHPUnit 11.5 &#8226; Mutation testing &#8226; Codecov integration</text>
-        <text class="content" x="32" y="584">Dependency checker &#8226; Rector automated refactoring</text>
+        <text class="title" x="32" y="542">PHP 8.3+</text>
+        <text class="content" x="32" y="566">Requires only ext-dom, ext-libxml and HTML Helper</text>
+        <text class="content" x="32" y="584">Framework independent, no Yii or JavaScript dependency</text>
     </g>
 </svg>
