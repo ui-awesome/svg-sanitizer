@@ -13,7 +13,5 @@ jobs:
     uses: yii2-framework/actions/.github/workflows/security.yml@613aac3ef696089ef37d75efe53132de2436daf9 # v2.0.9
     permissions:
       contents: read
-    with:
-      gitleaks-config: .github/linters/.gitleaks.toml
     secrets:
       GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
