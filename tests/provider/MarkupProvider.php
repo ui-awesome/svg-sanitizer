@@ -53,8 +53,8 @@ final class MarkupProvider
                 "{$open}<desc>a &amp; b &lt; c &gt; d \"q\" 's' ]]&gt;</desc></svg>",
             ],
             'non-ASCII and astral characters in a title' => [
-                "{$open}<title>Caf\u{E9} \u{1D49C} \u{1F600} \u{2028}</title></svg>",
-                "{$open}<title>Caf\u{E9} \u{1D49C} \u{1F600} \u{2028}</title></svg>",
+                "{$open}<title>Café \u{1D49C} \u{1F600} \u{2028}</title></svg>",
+                "{$open}<title>Café \u{1D49C} \u{1F600} \u{2028}</title></svg>",
             ],
             'non-ASCII and astral letters in an accessible label' => [
                 '<svg xmlns="' . TestCase::SVG_NAMESPACE . "\" aria-label=\"\u{CD}cono \u{1D49C}\"/>",

@@ -44,8 +44,8 @@ rejected by a DTD, by the element limit and by the XML parser. Each case checks 
 its document still takes the intended branch.
 
 Every measured call sanitizes its own copy of the document. PCRE marks a string that passed its UTF-8 check, so a call
-that received the same string again would skip the check that `Sanitizer::sanitize()` performs on every new input.
-Tally makes the copy while counting is paused; PHPBench times it, which adds the same small cost to every run.
+that received the same string again would skip the check that `Sanitizer::sanitize()` performs on every new input. Tally
+makes the copy while counting is paused; PHPBench times it, which adds the same small cost to every run.
 
 Tally (`benchmarks/tally`, `tally.php`) counts instructions, estimated cycles and memory under Valgrind, so its numbers
 do not depend on the load of the machine. It needs Linux on x86_64 or aarch64 with the `posix` extension.
