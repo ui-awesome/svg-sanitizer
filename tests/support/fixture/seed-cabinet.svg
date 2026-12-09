@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -2 54 38">
+  <title>Armoire à graines &amp; semences</title>
+  <desc><![CDATA[Lot n° 7 : 3 < 5 & 8 > 6]]></desc>
+  <g fill="#D9B36E" stroke="navy">
+    <rect x="1.5" y="1" width="44" height="30" rx="3" stroke="none"/>
+    <line x1="4" y1="16" x2="43" y2="16"/>
+    <ellipse cx="12" cy="9" rx="5.5" ry="2.75"/>
+    <path d="M9 10Q12 6 16 8" fill="none"/>
+    <polygon points="6,20 20,20 21,28 5,28"/>
+    <polyline points="6,20 13,25 20,20"/>
+    <circle cx="39" cy="25" r="1.5" fill="currentColor"/>
+  </g>
+</svg>

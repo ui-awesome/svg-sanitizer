@@ -1,54 +1,71 @@
 {
-    "name": "yii2-extensions/template",
+    "name": "ui-awesome/svg-sanitizer",
     "type": "library",
-    "description": "_____",
-    "homepage": "https://yii2-framework.github.io/docs/extensions/template/",
+    "description": "Sanitize static SVG icons for inline rendering with a bounded, namespace-aware policy.",
     "keywords": [
-        "_____"
+        "ui-awesome",
+        "svg",
+        "svg-sanitizer",
+        "sanitize",
+        "sanitizer",
+        "icons",
+        "inline-svg",
+        "php"
     ],
     "license": "BSD-3-Clause",
+    "authors": [
+        {
+            "name": "Wilmer Arambula",
+            "email": "terabytesoftw@gmail.com",
+            "homepage": "https://github.com/terabytesoftw",
+            "role": "Developer"
+        }
+    ],
     "support": {
-        "docs": "https://yii2-framework.github.io/docs/extensions/template/",
-        "issues": "https://github.com/yii2-extensions/template/issues",
-        "source": "https://github.com/yii2-extensions/template"
+        "issues": "https://github.com/ui-awesome/svg-sanitizer/issues",
+        "source": "https://github.com/ui-awesome/svg-sanitizer"
     },
     "minimum-stability": "stable",
     "prefer-stable": true,
     "require": {
-        "php": ">=8.3",
-        "yiisoft/yii2": "^22.0@dev"
+        "php": "^8.3",
+        "ext-dom": "*",
+        "ext-libxml": "*"
     },
     "require-dev": {
         "infection/infection": "^0.35",
         "maglnet/composer-require-checker": "^4.1",
         "php-forge/coding-standard": "^0.3",
+        "phpbench/phpbench": "^1.7.1",
         "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.2",
         "phpstan/phpstan-phpunit": "^2.0",
         "phpstan/phpstan-strict-rules": "^2.0.3",
+        "phpstan/tally": "^1.0.2",
         "phpunit/phpunit": "^12.5",
-        "yii2-extensions/phpstan": "^0.6"
+        "ui-awesome/html-helper": "^0.7.6"
     },
     "autoload": {
         "psr-4": {
-            "yii\\template\\": "src"
+            "uiawesome\\svgsanitizer\\": "src"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "yii\\template\\tests\\": "tests"
+            "uiawesome\\svgsanitizer\\benchmarks\\": "benchmarks",
+            "uiawesome\\svgsanitizer\\tests\\": "tests"
         }
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "1.0.x-dev"
+            "dev-main": "0.1.x-dev"
         }
     },
     "config": {
         "sort-packages": true,
         "allow-plugins": {
             "infection/extension-installer": true,
-            "phpstan/extension-installer": true,
-            "yiisoft/yii2-composer": true
+            "phpstan/extension-installer": true
         }
     },
     "scripts": {
@@ -61,9 +78,20 @@
             "@php -d memory_limit=-1 vendor/bin/infection"
         ],
         "mutation-static": "@mutation --static-analysis-tool=phpstan",
+        "phpbench": [
+            "Composer\\Config::disableProcessTimeout",
+            "phpbench run --report=aggregate"
+        ],
+        "phpbench-baseline": "@phpbench --tag=baseline",
+        "phpbench-compare": "@phpbench --ref=baseline",
         "rector": "rector process",
         "rector-check": "rector process --dry-run",
         "static": "phpstan --memory-limit=-1",
+        "tally": [
+            "Composer\\Config::disableProcessTimeout",
+            "tally run"
+        ],
+        "tally-baseline": "@tally --output=runtime/tally/baseline",
         "tests": "phpunit",
         "zizmor": "zizmor --persona=pedantic .github"
     },
@@ -74,9 +102,14 @@
         "ecs-check": "Checks coding standards with ECS without modifying files.",
         "mutation": "Runs mutation testing with Infection.",
         "mutation-static": "Runs mutation testing with Infection and PHPStan static analysis.",
+        "phpbench": "Runs the wall-time benchmarks with PHPBench.",
+        "phpbench-baseline": "Runs the PHPBench benchmarks and stores them as the local baseline.",
+        "phpbench-compare": "Runs the PHPBench benchmarks and compares them with the local baseline.",
         "rector": "Applies automated refactoring with Rector.",
         "rector-check": "Previews Rector refactoring without modifying files.",
         "static": "Runs static analysis with PHPStan.",
+        "tally": "Counts benchmark instructions, cycles and memory with Tally.",
+        "tally-baseline": "Runs the Tally benchmarks and keeps the results in runtime/tally/baseline.",
         "tests": "Runs PHPUnit.",
         "zizmor": "Audits GitHub Actions workflows with zizmor."
     }

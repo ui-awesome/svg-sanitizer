@@ -1,40 +1,38 @@
 <!-- markdownlint-disable MD041 -->
 <p align="center">
     <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://www.yiiframework.com/image/design/logo/yii3_full_for_dark.svg">
-        <source media="(prefers-color-scheme: light)" srcset="https://www.yiiframework.com/image/design/logo/yii3_full_for_light.svg">
-        <img src="https://www.yiiframework.com/image/design/logo/yii3_full_for_light.svg" alt="Yii Framework" width="80%">
+        <img src="https://raw.githubusercontent.com/ui-awesome/.github/refs/heads/main/logo/ui_awesome.png" alt="UI Awesome" width="25%">
     </picture>
-    <h1 align="center">Template</h1>
+    <h1 align="center">SVG Sanitizer</h1>
     <br>
 </p>
 <!-- markdownlint-enable MD041 -->
 
 <p align="center">
-    <a href="https://github.com/yii2-extensions/template/actions/workflows/build.yml" target="_blank">
-        <img src="https://img.shields.io/github/actions/workflow/status/yii2-extensions/template/build.yml?style=for-the-badge&label=PHPUnit&logo=github" alt="PHPUnit">
+    <a href="https://github.com/ui-awesome/svg-sanitizer/actions/workflows/build.yml" target="_blank">
+        <img src="https://img.shields.io/github/actions/workflow/status/ui-awesome/svg-sanitizer/build.yml?style=for-the-badge&label=PHPUnit&logo=github" alt="PHPUnit">
     </a>
-    <a href="https://codecov.io/github/yii2-extensions/template" target="_blank">
-        <img src="https://img.shields.io/codecov/c/github/yii2-extensions/template.svg?style=for-the-badge&logo=codecov&logoColor=white&label=Coverage" alt="Coverage">
+    <a href="https://codecov.io/github/ui-awesome/svg-sanitizer" target="_blank">
+        <img src="https://img.shields.io/codecov/c/github/ui-awesome/svg-sanitizer.svg?style=for-the-badge&logo=codecov&logoColor=white&label=Coverage" alt="Coverage">
     </a>
-    <a href="https://dashboard.stryker-mutator.io/reports/github.com/yii2-extensions/template/main" target="_blank">
-        <img src="https://img.shields.io/endpoint?style=for-the-badge&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Fyii2-extensions%2Ftemplate%2Fmain" alt="Mutation Testing">
+    <a href="https://dashboard.stryker-mutator.io/reports/github.com/ui-awesome/svg-sanitizer/main" target="_blank">
+        <img src="https://img.shields.io/endpoint?style=for-the-badge&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Fui-awesome%2Fsvg-sanitizer%2Fmain" alt="Mutation Testing">
     </a>
-    <a href="https://github.com/yii2-extensions/template/actions/workflows/static.yml" target="_blank">
-        <img src="https://img.shields.io/github/actions/workflow/status/yii2-extensions/template/static.yml?style=for-the-badge&label=PHPStan&logo=github" alt="PHPStan">
+    <a href="https://github.com/ui-awesome/svg-sanitizer/actions/workflows/static.yml" target="_blank">
+        <img src="https://img.shields.io/github/actions/workflow/status/ui-awesome/svg-sanitizer/static.yml?style=for-the-badge&label=PHPStan&logo=github" alt="PHPStan">
     </a>
 </p>
 
 <p align="center">
-    <strong>A Yii2 extension template to create your own Yii2 extensions</strong><br>
-    <em>PHPUnit, PHPStan, Infection, ECS, and GitHub Actions ready out of the box</em>
+    <strong>Static SVG icon sanitizer for PHP</strong><br>
+    <em>Rebuild an untrusted icon as bounded, namespace-aware markup for an inline SVG element.</em>
 </p>
 
 ## Features
 
 <picture>
-    <source media="(min-width: 768px)" srcset="https://raw.githubusercontent.com/yii2-extensions/template/main/docs/svgs/features.svg">
-    <img src="https://raw.githubusercontent.com/yii2-extensions/template/main/docs/svgs/features-mobile.svg" alt="Feature Overview" style="width: 100%;">
+    <source media="(min-width: 768px)" srcset="https://raw.githubusercontent.com/ui-awesome/svg-sanitizer/main/docs/svgs/features.svg">
+    <img src="https://raw.githubusercontent.com/ui-awesome/svg-sanitizer/main/docs/svgs/features-mobile.svg" alt="Feature Overview" style="width: 100%;">
 </picture>
 
 ## Quick start
@@ -42,61 +40,109 @@
 ### Installation
 
 ```bash
-composer require github_username/github_repository-name "yiisoft/yii2:^22.0@dev"
+composer require ui-awesome/svg-sanitizer:^0.1
 ```
+
+The package requires PHP 8.3 or later with the `dom` and `libxml` extensions and has no other runtime dependencies.
 
 ### Basic usage
 
-Describe how to use your extension in a basic way.
-
 ```php
-use yii\template\Example;
+<?php
 
-$example = new Example();
+declare(strict_types=1);
 
-$legacy = $example->getExample(true);
+namespace App;
+
+use UnexpectedValueException;
+use uiawesome\svgsanitizer\Sanitizer;
+
+$input = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">'
+    . '<title>Map</title><path class="editor" fill="currentColor" d="M1 2L3 4"/></svg>';
+$icon = (new Sanitizer())->sanitize($input);
+
+if ($icon === false) {
+    throw new UnexpectedValueException('The SVG document was rejected.');
+}
+
+echo $icon;
+// <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><title>Map</title><path fill="currentColor" d="M1 2L3 4"/></svg>
 ```
+
+The example retains the title, viewport, fill, and path geometry. It removes the editor class. Use the returned string
+every time. Success means the rewritten icon is available. The original can contain content that was discarded. A
+successful call returns one SVG root without an XML declaration. It can be passed to `DOMDocument::loadXML()` or
+inserted as markup where an inline SVG element belongs. The caller supplies the bytes and handles file reads and
+failures. A sanitizer instance can be reused.
+
+## What survives
+
+| Content       | Accepted forms                                                                                                                                                             |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Structure     | One `svg` root in the SVG namespace, including a root written with a namespace prefix. Groups may contain groups and shapes.                                               |
+| Shapes        | `path`, `rect`, `circle`, `ellipse`, `line`, `polyline`, and `polygon`, with geometry validated for each element.                                                          |
+| Labels        | Direct Unicode text in `title` and `desc`. Nested elements and their text are discarded.                                                                                   |
+| Presentation  | `viewBox`, dimensions, numeric transforms, opacity, fill and stroke rules, and selected stroke details. Paint accepts listed color names, hex, `none`, and `currentColor`. |
+| Accessibility | On the root, selected values for `role`, `aria-hidden`, `aria-label`, and `focusable`.                                                                                     |
+
+Paint keywords are `none`, `currentColor`, `transparent`, `black`, `silver`, `gray`, `white`, `maroon`, `red`, `purple`,
+`fuchsia`, `green`, `lime`, `olive`, `yellow`, `navy`, `blue`, `teal`, `aqua`, and `orange`. Keyword matching is
+case-insensitive. Hex colors accept three, four, six or eight digits. Accessibility labels on the root accept Unicode
+letters, marks, numbers, punctuation and spaces within 256 bytes.
+
+Unrecognized elements lose their entire subtree. An unsupported attribute or value is removed while its element can
+survive. The profile omits stylesheets, inline CSS, event attributes, identifiers, classes, links, images, reusable
+symbols, gradients, filters, animation, and foreign markup. This can change an illustration's appearance or leave an
+empty icon. An empty valid SVG root is a successful result. Icons sized only by stylesheet classes need explicit width
+and height or application styling after sanitization. Direct label text keeps its spacing after XML line-ending
+normalization. Formatting between shapes is discarded.
+
+## Document limits
+
+The input must be UTF-8 XML 1.0 with a single namespaced SVG root. A UTF-8 BOM and matching XML declaration are
+accepted. A DTD, a parser diagnostic, malformed XML, a different encoding, or a document limit violation returns
+`false`. Comments and processing instructions are discarded.
+
+| Limit                                                                                       | Maximum |
+| ------------------------------------------------------------------------------------------- | ------: |
+| Input and serialized output, each                                                           | 256 KiB |
+| Elements, including discarded subtrees                                                      |   4,096 |
+| Element depth, including the root                                                           |      32 |
+| Attributes per element, including namespace declarations                                    |      64 |
+| Raw bytes per namespace declaration value                                                   |     256 |
+| Markup tokens, including closing tags, comments, CDATA sections and processing instructions |  16,384 |
+
+Geometry and presentation rules also bound individual values. A numeric token can contain up to 32 bytes and have an
+absolute value of up to 1,000,000. A path can contain up to 4,096 argument groups and a transform up to eight
+operations.
+
+Start tags are checked with PCRE before parsing. A tag with 64 attributes needs a `pcre.backtrack_limit` of at most 400,
+and a document with a tag that exceeds the configured limit returns `false`. PHP's default limit is 1,000,000.
 
 ## Documentation
 
-Practical guides and examples for creating and testing a Yii2 extension.
+Practical guides for sanitizing static SVG icons and for the package's development checks.
 
-- 📚 [Installation Guide](https://github.com/yii2-extensions/template/blob/main/docs/installation.md)
-- ⚙️ [Configuration Guide](https://github.com/yii2-extensions/template/blob/main/docs/configuration.md)
-- 💡 [Usage Examples](https://github.com/yii2-extensions/template/blob/main/docs/examples.md)
-- 🧪 [Testing Guide](https://github.com/yii2-extensions/template/blob/main/docs/testing.md)
-
-The guides and the [API reference](https://yii2-framework.github.io/docs/extensions/template/reference/) generated from
-the PHPDoc in `src/` are published at <https://yii2-framework.github.io/docs/extensions/template/>.
-
-## AI assistance
-
-AI agents: read the [documentation index](https://yii2-framework.github.io/docs/llms.txt) and fetch the Markdown version
-of a page by appending `index.md` to its URL. The
-[AI agents guide](https://yii2-framework.github.io/docs/project/ai-agents/) covers skill installation, client setup and
-verification.
-
-- 🧭 [`yii2-framework` skill](https://yii2-framework.github.io/docs/guide/skills/yii2-framework/): Yii 22.0 application
-  conventions.
-
-The hosted documentation covers Yii 22.0. If it does not match the installed revision or is unavailable, use the
-[repository guides](#documentation), the source PHPDoc and the [changelog](CHANGELOG.md).
+- 📚 [Installation guide](https://github.com/ui-awesome/svg-sanitizer/blob/main/docs/installation.md)
+- 💡 [Usage examples](https://github.com/ui-awesome/svg-sanitizer/blob/main/docs/examples.md)
+- 🧪 [Testing guide](https://github.com/ui-awesome/svg-sanitizer/blob/main/docs/testing.md)
 
 ## Package information
 
 [![PHP](https://img.shields.io/badge/%3E%3D8.3-777BB4.svg?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/releases/8.3/en.php)
-[![Yii 22.0.x](https://img.shields.io/badge/22.0.x-0073AA.svg?style=for-the-badge&logo=yii&logoColor=white)](https://github.com/yiisoft/yii2/tree/22.0)
+[![Latest Stable Version](https://img.shields.io/packagist/v/ui-awesome/svg-sanitizer.svg?style=for-the-badge&logo=packagist&logoColor=white&label=Stable)](https://packagist.org/packages/ui-awesome/svg-sanitizer)
+[![Total Downloads](https://img.shields.io/packagist/dt/ui-awesome/svg-sanitizer.svg?style=for-the-badge&logo=composer&logoColor=white&label=Downloads)](https://packagist.org/packages/ui-awesome/svg-sanitizer)
 
 ## Project status
 
-[![PHPStan Level Max](https://img.shields.io/badge/PHPStan-Level%20Max-4F5D95.svg?style=for-the-badge&logo=github&logoColor=white)](https://github.com/yii2-extensions/template/actions/workflows/static.yml)
-[![Quality](https://img.shields.io/github/actions/workflow/status/yii2-extensions/template/quality.yml?style=for-the-badge&label=Quality&logo=github)](https://github.com/yii2-extensions/template/actions/workflows/quality.yml)
-[![StyleCI](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fgithub.styleci.io%2Frepos%2F698621511%2Fshield%3Fbranch%3Dmain&query=%2F%2F*%5Blocal-name%28%29%3D%27text%27%5D%5B2%5D&label=StyleCI&style=for-the-badge&logo=github&logoColor=white&color=4F5D95)](https://github.styleci.io/repos/698621511?branch=main)
+[![PHPStan Level Max](https://img.shields.io/badge/PHPStan-Level%20Max-4F5D95.svg?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ui-awesome/svg-sanitizer/actions/workflows/static.yml)
+[![Quality](https://img.shields.io/github/actions/workflow/status/ui-awesome/svg-sanitizer/quality.yml?style=for-the-badge&label=Quality&logo=github)](https://github.com/ui-awesome/svg-sanitizer/actions/workflows/quality.yml)
+[![StyleCI](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fgithub.styleci.io%2Frepos%2F1488311141%2Fshield%3Fbranch%3Dmain&query=%2F%2F*%5Blocal-name%28%29%3D%27text%27%5D%5B2%5D&label=StyleCI&style=for-the-badge&logo=github&logoColor=white&color=4F5D95)](https://github.styleci.io/repos/1488311141?branch=main)
 
 ## Security
 
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/yii2-extensions/template/badge?style=for-the-badge)](https://scorecard.dev/viewer/?uri=github.com/yii2-extensions/template)
-[![Zizmor](https://img.shields.io/github/actions/workflow/status/yii2-extensions/template/security.yml?style=for-the-badge&label=Zizmor&logo=github)](https://github.com/yii2-extensions/template/actions/workflows/security.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ui-awesome/svg-sanitizer/badge?style=for-the-badge)](https://scorecard.dev/viewer/?uri=github.com/ui-awesome/svg-sanitizer)
+[![Zizmor](https://img.shields.io/github/actions/workflow/status/ui-awesome/svg-sanitizer/security.yml?style=for-the-badge&label=Zizmor&logo=github)](https://github.com/ui-awesome/svg-sanitizer/actions/workflows/security.yml)
 
 ## Built with AI
 
@@ -108,8 +154,6 @@ The hosted documentation covers Yii 22.0. If it does not match the installed rev
 
 [![Follow on X](https://img.shields.io/badge/-Follow%20on%20X-1DA1F2.svg?style=for-the-badge&logo=x&logoColor=white&labelColor=000000)](https://x.com/Terabytesoftw)
 [![Follow on Facebook](https://img.shields.io/badge/-Follow%20on%20Facebook-1877F2.svg?style=for-the-badge&logo=facebook&logoColor=white&labelColor=000000)](https://www.facebook.com/wilmer.arambula.9)
-[![Join our Subreddit](https://img.shields.io/badge/-Join%20our%20Subreddit-FF4500.svg?style=for-the-badge&logo=reddit&logoColor=white&labelColor=000000)](https://www.reddit.com/r/Yii2/)
-[![Join on Telegram](https://img.shields.io/badge/-Join%20on%20Telegram-26A5E4.svg?style=for-the-badge&logo=telegram&logoColor=white&labelColor=000000)](https://t.me/yii_framework_in_english)
 
 ## License
 
