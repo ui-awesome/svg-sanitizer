@@ -47,8 +47,8 @@ The package requires PHP 8.3 or later with the `dom` and `libxml` extensions and
 
 ### Usage
 
-An application stores icons that its users upload and renders them inline. This one comes from a design tool: it
-carries an editor class, a load handler, a script and a remote image next to the artwork.
+An application stores icons that its users upload and renders them inline. This one comes from a design tool: it carries
+an editor class, a load handler, a script and a remote image next to the artwork.
 
 ```php
 use uiawesome\svgsanitizer\Sanitizer;
