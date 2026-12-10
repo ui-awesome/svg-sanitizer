@@ -144,6 +144,11 @@ Practical guides for sanitizing static SVG icons and for the package's developme
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ui-awesome/svg-sanitizer/badge?style=for-the-badge)](https://scorecard.dev/viewer/?uri=github.com/ui-awesome/svg-sanitizer)
 [![Zizmor](https://img.shields.io/github/actions/workflow/status/ui-awesome/svg-sanitizer/security.yml?style=for-the-badge&label=Zizmor&logo=github)](https://github.com/ui-awesome/svg-sanitizer/actions/workflows/security.yml)
 
+## Benchmarks
+
+[![Tally](https://img.shields.io/github/actions/workflow/status/ui-awesome/svg-sanitizer/benchmark.yml?style=for-the-badge&label=Tally&logo=github)](https://github.com/ui-awesome/svg-sanitizer/actions/workflows/benchmark.yml)
+[![PHPBench](https://img.shields.io/github/actions/workflow/status/ui-awesome/svg-sanitizer/benchmark.yml?style=for-the-badge&label=PHPBench&logo=github)](https://github.com/ui-awesome/svg-sanitizer/actions/workflows/benchmark.yml)
+
 ## Built with AI
 
 [![Built with Claude Code](https://img.shields.io/badge/Built%20with-Claude%20Code-D97757.svg?style=for-the-badge&logo=claude&logoColor=white)](https://claude.com/claude-code)
