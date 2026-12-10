@@ -53,7 +53,7 @@ an editor class, a load handler, a script and a remote image next to the artwork
 ```php
 use uiawesome\svgsanitizer\Sanitizer;
 
-$upload = <<<'SVG'
+$upload = <<<SVG
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon-export" onload="track()">
     <title>Harbor map</title>
     <script>track()</script>
