@@ -45,35 +45,61 @@ composer require ui-awesome/svg-sanitizer:^0.1
 
 The package requires PHP 8.3 or later with the `dom` and `libxml` extensions and has no other runtime dependencies.
 
-### Basic usage
+### Usage
+
+An application stores icons that its users upload and renders them inline. This one comes from a design tool: it carries
+an editor class, a load handler, a script and a remote image next to the artwork.
 
 ```php
-<?php
-
-declare(strict_types=1);
-
-namespace App;
-
-use UnexpectedValueException;
 use uiawesome\svgsanitizer\Sanitizer;
 
-$input = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">'
-    . '<title>Map</title><path class="editor" fill="currentColor" d="M1 2L3 4"/></svg>';
-$icon = (new Sanitizer())->sanitize($input);
+$upload = <<<SVG
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon-export" onload="track()">
+    <title>Harbor map</title>
+    <script>track()</script>
+    <path fill="currentColor" d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/>
+    <image href="https://example.com/pixel.png"/>
+</svg>
+SVG;
 
+// One instance serves every upload: the sanitizer keeps no state between calls.
+$sanitizer = new Sanitizer();
+
+$icon = $sanitizer->sanitize($upload);
+
+// false means the document was rejected as a whole; there is no partial result to fall back on.
 if ($icon === false) {
-    throw new UnexpectedValueException('The SVG document was rejected.');
+    throw new UnexpectedValueException(
+        'The uploaded icon was rejected.',
+    );
 }
 
+// Store and render $icon, never $upload: the title, viewport, fill and geometry are rebuilt,
+// while the class, the handler, the script and the image are gone.
 echo $icon;
-// <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><title>Map</title><path fill="currentColor" d="M1 2L3 4"/></svg>
+// <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>Harbor map</title><path fill="currentColor" d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/></svg>
 ```
 
-The example retains the title, viewport, fill, and path geometry. It removes the editor class. Use the returned string
-every time. Success means the rewritten icon is available. The original can contain content that was discarded. A
-successful call returns one SVG root without an XML declaration. It can be passed to `DOMDocument::loadXML()` or
+The same call covers the other outcomes:
+
+```php
+// An unsupported value removes its attribute and keeps the element: the paint reference is dropped.
+$sanitizer->sanitize('<svg xmlns="http://www.w3.org/2000/svg"><rect width="8" height="8" fill="url(#paint)"/></svg>');
+// <svg xmlns="http://www.w3.org/2000/svg"><rect width="8" height="8"/></svg>
+
+// A document type declaration rejects the document before it reaches the XML parser.
+$sanitizer->sanitize('<!DOCTYPE svg><svg xmlns="http://www.w3.org/2000/svg"/>'); // false
+
+// The root must belong to the SVG namespace.
+$sanitizer->sanitize('<svg viewBox="0 0 24 24"/>'); // false
+
+// Sanitized markup is stable: a second pass returns the same bytes.
+$sanitizer->sanitize($icon) === $icon; // true
+```
+
+A successful call returns one SVG root without an XML declaration. It can be passed to `DOMDocument::loadXML()` or
 inserted as markup where an inline SVG element belongs. The caller supplies the bytes and handles file reads and
-failures. A sanitizer instance can be reused.
+failures.
 
 ## What survives
 
