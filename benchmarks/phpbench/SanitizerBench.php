@@ -40,14 +40,27 @@ final class SanitizerBench
         'rejected-element-limit',
     ];
 
+    /**
+     * Sanitizer under measurement, built once so that its construction stays out of the measured region.
+     */
     private readonly Sanitizer $sanitizer;
+
+    /**
+     * Document that {@see prepare()} built.
+     */
     private string $svg = '';
 
+    /**
+     * Creates the sanitizer that every subject reuses.
+     */
     public function __construct()
     {
         $this->sanitizer = new Sanitizer();
     }
 
+    /**
+     * Sanitizes a document that takes about a millisecond or more per call.
+     */
     #[ParamProviders('provideLargeDocuments')]
     #[Revs(10)]
     public function benchSanitizeLarge(): void
@@ -55,6 +68,9 @@ final class SanitizerBench
         $this->sanitizer->sanitize(Corpus::unchecked($this->svg));
     }
 
+    /**
+     * Sanitizes a document that takes well under a millisecond per call.
+     */
     #[ParamProviders('provideSmallDocuments')]
     #[Revs(200)]
     public function benchSanitizeSmall(): void
@@ -75,6 +91,8 @@ final class SanitizerBench
     }
 
     /**
+     * Provides the documents listed in {@see LARGE}, keyed by name.
+     *
      * @phpstan-return Generator<string, array{document: string}>
      */
     public function provideLargeDocuments(): Generator
@@ -85,6 +103,8 @@ final class SanitizerBench
     }
 
     /**
+     * Provides every document that {@see LARGE} does not list, keyed by name.
+     *
      * @phpstan-return Generator<string, array{document: string}>
      */
     public function provideSmallDocuments(): Generator
