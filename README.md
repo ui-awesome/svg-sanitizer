@@ -151,8 +151,9 @@ drops the stylesheet and the classes. Every written value passes the same gramma
 Precedence follows CSS. A class rule overrides the presentation attribute of the same name on its element, the later of
 two rules wins whatever the order of the class names, and a later declaration in a rule overrides an earlier one. A
 declaration whose value the grammar rejects is ignored, so an earlier accepted declaration of the same property still
-applies. Property names are case-insensitive. Inline `style` attributes are not read, although a browser lets them
-override class rules.
+applies. Declarations end at semicolons outside parentheses and square brackets, so text inside a parenthesized value
+never becomes a declaration. Property names are case-insensitive. Inline `style` attributes are not read, although a
+browser lets them override class rules.
 
 Everything else contributes nothing: other selectors, such as element, identifier, compound, descendant and pseudo-class
 selectors, at-rules and their blocks, nested rules, `url()` and color functions, `!important`, other properties and

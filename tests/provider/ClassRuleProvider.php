@@ -280,6 +280,34 @@ final class ClassRuleProvider
                 "{$open}<style>.a{fi<!-- note -->ll:red}<![CDATA[.b{stroke:navy}]]></style>{$path}</svg>",
                 "{$open}<path d=\"M0 0\" fill=\"red\" stroke=\"navy\"/></svg>",
             ],
+            'semicolon after a closing character without an opening one' => [
+                "{$open}<style>.a{--u:);fill:red}</style><path class=\"a\" fill=\"blue\" d=\"M0 0\"/></svg>",
+                "{$open}<path d=\"M0 0\" fill=\"red\"/></svg>",
+            ],
+            'semicolon after a closing character of another kind' => [
+                "{$open}<style>.a{--u:(];fill:red;stroke:navy}</style><path class=\"a\" fill=\"blue\" d=\"M0 0\"/></svg>",
+                "{$open}<path d=\"M0 0\" fill=\"red\" stroke=\"navy\"/></svg>",
+            ],
+            'semicolon after a parenthesized value' => [
+                "{$open}<style>.a{fill:rgb(0,0,0);stroke:navy}</style><path class=\"a\" fill=\"blue\" d=\"M0 0\"/></svg>",
+                "{$open}<path fill=\"blue\" d=\"M0 0\" stroke=\"navy\"/></svg>",
+            ],
+            'semicolons inside an unclosed parenthesis' => [
+                "{$open}<style>.a{stroke:navy;--u:(;fill:red}</style><path class=\"a\" fill=\"blue\" d=\"M0 0\"/></svg>",
+                "{$open}<path fill=\"blue\" d=\"M0 0\" stroke=\"navy\"/></svg>",
+            ],
+            'semicolons inside nested parentheses' => [
+                "{$open}<style>.a{--u:((;);fill:red;);stroke:navy}</style><path class=\"a\" fill=\"blue\" d=\"M0 0\"/></svg>",
+                "{$open}<path fill=\"blue\" d=\"M0 0\" stroke=\"navy\"/></svg>",
+            ],
+            'semicolons inside parentheses' => [
+                "{$open}<style>.a{--u:(;fill:red;);stroke:navy}</style><path class=\"a\" fill=\"blue\" d=\"M0 0\"/></svg>",
+                "{$open}<path fill=\"blue\" d=\"M0 0\" stroke=\"navy\"/></svg>",
+            ],
+            'semicolons inside square brackets' => [
+                "{$open}<style>.a{--u:[;fill:red;];stroke:navy}</style><path class=\"a\" fill=\"blue\" d=\"M0 0\"/></svg>",
+                "{$open}<path fill=\"blue\" d=\"M0 0\" stroke=\"navy\"/></svg>",
+            ],
             'type attribute in upper case' => [
                 "{$open}<style type=\"TEXT/CSS\">.a{fill:red}</style>{$path}</svg>",
                 "{$open}<path d=\"M0 0\" fill=\"red\"/></svg>",

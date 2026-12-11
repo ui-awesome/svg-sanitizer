@@ -227,6 +227,44 @@ final class Sanitizer
     }
 
     /**
+     * Splits the declarations of a block at the semicolons outside parentheses and square brackets.
+     *
+     * A semicolon inside a balanced pair belongs to the value around it, so the text between the pair never starts a
+     * declaration. A closing character without an opening one is ignored, and an unclosed pair keeps the rest of the
+     * block in its declaration.
+     *
+     * @param string $block Declarations between the braces, without comments and with empty strings.
+     *
+     * @return list<string> Declarations in source order.
+     */
+    private static function declarations(string $block): array
+    {
+        $declarations = [];
+        $depth = 0;
+        $start = 0;
+        $offset = strcspn($block, ';()[]');
+
+        while (isset($block[$offset])) {
+            $character = $block[$offset];
+
+            if ($character === '(' || $character === '[') {
+                ++$depth;
+            } elseif ($character !== ';') {
+                $depth = max(0, $depth - 1);
+            } elseif ($depth === 0) {
+                $declarations[] = substr($block, $start, $offset - $start);
+                $start = $offset + 1;
+            }
+
+            $offset += 1 + strcspn($block, ';()[]', $offset + 1);
+        }
+
+        $declarations[] = substr($block, $start);
+
+        return $declarations;
+    }
+
+    /**
      * Parses a document that {@see XmlInput} accepted and restores the caller's libxml error state.
      *
      * External resources, DTD validation and entity substitution are disabled. XmlInput already rejects every DTD,
@@ -358,7 +396,7 @@ final class Sanitizer
 
         $declarations = [];
 
-        foreach (explode(';', $block) as $declaration) {
+        foreach (self::declarations($block) as $declaration) {
             $parts = explode(':', $declaration, 2);
             $property = strtolower(trim($parts[0], Geometry::WHITESPACE));
             $value = trim($parts[1] ?? '', Geometry::WHITESPACE);
