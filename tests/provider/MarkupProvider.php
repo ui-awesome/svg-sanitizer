@@ -44,6 +44,15 @@ final class MarkupProvider
                 "{$open}<g><script>alert(1)</script></g><title></title><desc><![CDATA[]]></desc></svg>",
                 "{$open}<g/><title/><desc/></svg>",
             ],
+            'label without a namespace' => [
+                "{$open}<title xmlns=\"\">Mark &amp; sign</title><path d=\"M0 0\"/></svg>",
+                "{$open}<title>Mark &amp; sign</title><path d=\"M0 0\"/></svg>",
+            ],
+            'label without a namespace under a prefixed root' => [
+                '<s:svg xmlns:s="' . TestCase::SVG_NAMESPACE . '"><title>Mark</title><desc>Sign</desc>'
+                . '<path d="M0 0"/></s:svg>',
+                "{$open}<title>Mark</title><desc>Sign</desc></svg>",
+            ],
             'line break in a source attribute value' => [
                 "{$open}<path d=\"M0 0\nL1\t1\r\n\"/></svg>",
                 "{$open}<path d=\"M0 0 L1 1 \"/></svg>",

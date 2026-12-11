@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: vector editor, SVG export with style elements -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 48 32" style="enable-background:new 0 0 48 32;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#2E7D5B;}
+	.st1{fill-rule:evenodd;clip-rule:evenodd;fill:#E0A526;}
+	.st2{fill:none;stroke:#1B3A4B;stroke-width:1.5;stroke-linecap:round;}
+</style>
+<g id="Meadow">
+	<path class="st0" d="M0,32C8,18,20,14,32,20c6,3,11,7,16,12H0z"/>
+	<g transform="matrix(1,0,0,1,30,2)">
+		<path class="st1" d="M8,0c4.4,0,8,3.6,8,8s-3.6,8-8,8S0,12.4,0,8S3.6,0,8,0z M8,4c-2.2,0-4,1.8-4,4s1.8,4,4,4s4-1.8,4-4
+			S10.2,4,8,4z"/>
+	</g>
+	<polyline class="st2" points="4,26 12,22 20,25"/>
+</g>
+</svg>

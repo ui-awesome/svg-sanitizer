@@ -65,6 +65,78 @@ final class LimitsTest extends TestCase
         );
     }
 
+    public function testClassRulesCannotGrowTheMarkupBeyondTheLimit(): void
+    {
+        // Each path adds a 60 KiB dash array, so 4,000 of them would write about 240 MiB without the output limit.
+        $dashes = '1' . str_repeat(' ', 60_000) . '2';
+        $svg = self::SVG_OPEN . "<style>.a{stroke-dasharray:{$dashes}}</style>"
+            . str_repeat('<path class="a" d="M0 0"/>', 4_000) . '</svg>';
+
+        $sanitizer = new Sanitizer();
+
+        memory_reset_peak_usage();
+
+        $before = memory_get_usage();
+
+        self::assertFalse(
+            $sanitizer->sanitize($svg),
+            'Markup over the limit must reject the document.',
+        );
+        self::assertLessThan(
+            8 * 1_048_576,
+            memory_get_peak_usage() - $before,
+            'The markup must stop growing once it exceeds the limit.',
+        );
+        self::assertIsString(
+            $sanitizer->sanitize(str_replace('<path class="a" d="M0 0"/>', '<path d="M0 0"/>', $svg)),
+            'The same document without classes must fit.',
+        );
+    }
+
+    public function testClassSelectorBudgetCountsEveryStyleElement(): void
+    {
+        $selectors = [];
+
+        for ($i = 1; $i < 1_023; ++$i) {
+            $selectors[] = ".s{$i}";
+        }
+
+        $prefix = self::SVG_OPEN . '<style>.a{fill:red}</style><style>' . implode(',', $selectors);
+        $suffix = '{stroke:navy}</style><path class="a" d="M0 0"/></svg>';
+
+        $sanitizer = new Sanitizer();
+
+        self::assertSame(
+            self::SVG_OPEN . '<path d="M0 0" fill="red"/></svg>',
+            $sanitizer->sanitize("{$prefix},.s1023{$suffix}"),
+            'Exactly 1,024 class selectors must apply.',
+        );
+        self::assertSame(
+            self::SVG_OPEN . '<path d="M0 0"/></svg>',
+            $sanitizer->sanitize("{$prefix},.s1023,.s1024{$suffix}"),
+            'An extra selector must disable every class rule.',
+        );
+    }
+
+    public function testClassTokenBudgetCountsEveryName(): void
+    {
+        $style = self::SVG_OPEN . '<style>.a{fill:red}</style>';
+        $atLimit = "\t a b c d e f g h ";
+
+        $sanitizer = new Sanitizer();
+
+        self::assertSame(
+            self::SVG_OPEN . '<path d="M0 0" fill="red"/></svg>',
+            $sanitizer->sanitize("{$style}<path class=\"{$atLimit}\" d=\"M0 0\"/></svg>"),
+            'Exactly eight class names must resolve.',
+        );
+        self::assertSame(
+            self::SVG_OPEN . '<path d="M0 0"/></svg>',
+            $sanitizer->sanitize("{$style}<path class=\"{$atLimit}i\" d=\"M0 0\"/></svg>"),
+            'A ninth class name must resolve none.',
+        );
+    }
+
     public function testDepthBudgetCountsRemovedAncestors(): void
     {
         $atLimit = self::SVG_OPEN . str_repeat('<unknown>', 30) . '<g/>' . str_repeat('</unknown>', 30) . '</svg>';
@@ -219,6 +291,55 @@ final class LimitsTest extends TestCase
             self::assertFalse(
                 $sanitizer->sanitize($svg),
                 'A start tag that fails to match must reject the document.',
+            );
+        } finally {
+            ini_restore('pcre.backtrack_limit');
+        }
+    }
+
+    public function testStyleSheetBudgetCountsEveryStyleElement(): void
+    {
+        $rule = '.a{fill:red}';
+        $comment = '/*' . str_repeat('x', 65_536 - strlen($rule) - 4) . '*/';
+
+        $sanitizer = new Sanitizer();
+
+        self::assertSame(
+            self::SVG_OPEN . '<path d="M0 0" fill="red"/></svg>',
+            $sanitizer->sanitize(
+                self::SVG_OPEN . "<style>{$rule}</style><style>{$comment}</style><path class=\"a\" d=\"M0 0\"/></svg>",
+            ),
+            'Exactly 64 KiB of stylesheets must apply.',
+        );
+        self::assertSame(
+            self::SVG_OPEN . '<path d="M0 0"/></svg>',
+            $sanitizer->sanitize(
+                self::SVG_OPEN . "<style>{$rule}</style><style>{$comment} </style><path class=\"a\" d=\"M0 0\"/></svg>",
+            ),
+            'One extra byte must disable every class rule.',
+        );
+    }
+
+    public function testStyleSheetThatExhaustsTheBacktrackLimitContributesNothing(): void
+    {
+        $svg = self::SVG_OPEN . '<style>/*' . str_repeat('x', 4_096) . '*/.a{fill:red}</style>'
+            . '<path class="a" d="M0 0"/></svg>';
+
+        $sanitizer = new Sanitizer();
+
+        self::assertSame(
+            self::SVG_OPEN . '<path d="M0 0" fill="red"/></svg>',
+            $sanitizer->sanitize($svg),
+            'The default limit must leave room for the comment.',
+        );
+
+        ini_set('pcre.backtrack_limit', '100');
+
+        try {
+            self::assertSame(
+                self::SVG_OPEN . '<path d="M0 0"/></svg>',
+                $sanitizer->sanitize($svg),
+                'A stylesheet that fails to match must add no attribute.',
             );
         } finally {
             ini_restore('pcre.backtrack_limit');
