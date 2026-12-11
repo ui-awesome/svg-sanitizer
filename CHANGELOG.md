@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
+## 0.1.2 Under development
+
 ## 0.1.1 December 11, 2026
 
 - feat: resolve paint from simple stylesheet class rules and keep `title` and `desc` labels without a namespace.
