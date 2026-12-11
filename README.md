@@ -107,8 +107,9 @@ failures.
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Structure     | One `svg` root in the SVG namespace, including a root written with a namespace prefix. Groups may contain groups and shapes.                                               |
 | Shapes        | `path`, `rect`, `circle`, `ellipse`, `line`, `polyline`, and `polygon`, with geometry validated for each element.                                                          |
-| Labels        | Direct Unicode text in `title` and `desc`. Nested elements and their text are discarded.                                                                                   |
+| Labels        | Direct Unicode text in `title` and `desc`, also when the label has no namespace. Nested elements and their text are discarded.                                             |
 | Presentation  | `viewBox`, dimensions, numeric transforms, opacity, fill and stroke rules, and selected stroke details. Paint accepts listed color names, hex, `none`, and `currentColor`. |
+| Class rules   | Paint, fill, stroke and opacity declarations of simple class rules in the root's stylesheets, written as presentation attributes. See [Class rules](#class-rules).         |
 | Accessibility | On the root, selected values for `role`, `aria-hidden`, `aria-label`, and `focusable`.                                                                                     |
 
 Paint keywords are `none`, `currentColor`, `transparent`, `black`, `silver`, `gray`, `white`, `maroon`, `red`, `purple`,
@@ -117,11 +118,49 @@ case-insensitive. Hex colors accept three, four, six or eight digits. Accessibil
 letters, marks, numbers, punctuation and spaces within 256 bytes.
 
 Unrecognized elements lose their entire subtree. An unsupported attribute or value is removed while its element can
-survive. The profile omits stylesheets, inline CSS, event attributes, identifiers, classes, links, images, reusable
-symbols, gradients, filters, animation, and foreign markup. This can change an illustration's appearance or leave an
-empty icon. An empty valid SVG root is a successful result. Icons sized only by stylesheet classes need explicit width
-and height or application styling after sanitization. Direct label text keeps its spacing after XML line-ending
-normalization. Formatting between shapes is discarded.
+survive. The output never contains stylesheets, inline CSS, event attributes, identifiers, classes, links, images,
+reusable symbols, gradients, filters, animation, or foreign markup. This can change an illustration's appearance or
+leave an empty icon. An empty valid SVG root is a successful result. Icons sized only by stylesheet classes need
+explicit width and height or application styling after sanitization. Direct label text keeps its spacing after XML
+line-ending normalization. Formatting between shapes is discarded.
+
+A `title` or `desc` element without a namespace, as some icon sets export `<title xmlns="">`, is kept as an SVG label
+where an SVG label would be: inside the root, a group or a shape, with its direct text only. Every other element without
+a namespace, and every label in another namespace, is discarded.
+
+## Class rules
+
+Design tools such as Adobe Illustrator paint shapes through a `<style>` element and `class` attributes. The sanitizer
+writes the declarations of simple class rules as presentation attributes on the elements that carry the class, then
+drops the stylesheet and the classes. Every written value passes the same grammar as the attribute itself.
+
+```xml
+<style type="text/css">.st0{fill:#40B3D8;} .st1{fill-rule:evenodd;clip-rule:evenodd;fill:#F18A2A;}</style>
+<path class="st1" d="M0 0h8v8H0z"/>
+<!-- becomes -->
+<path d="M0 0h8v8H0z" fill-rule="evenodd" clip-rule="evenodd" fill="#F18A2A"/>
+```
+
+| Part         | Accepted                                                                                                                                                                                                                        |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Stylesheets  | `style` elements in the SVG namespace that are children of the root, without a `media` attribute and with no `type` or `type="text/css"`. Their direct text and CDATA sections count, up to 64 KiB in all.                      |
+| Selectors    | One class (`.st0`) or a comma-separated list of classes (`.st0, .st1`), with ASCII names that are compared case-sensitively. Up to 1,024 class selectors in all.                                                                |
+| Declarations | `fill`, `stroke`, `fill-rule`, `clip-rule`, `opacity`, `fill-opacity`, `stroke-opacity`, `stroke-width`, `stroke-linecap`, `stroke-linejoin`, `stroke-miterlimit`, `stroke-dasharray`, `stroke-dashoffset` and `vector-effect`. |
+| Elements     | The root, groups and shapes, with up to eight class names each. Unknown class names are ignored.                                                                                                                                |
+
+Precedence follows CSS. A class rule overrides the presentation attribute of the same name on its element, the later of
+two rules wins whatever the order of the class names, and a later declaration in a rule overrides an earlier one. A
+declaration whose value the grammar rejects is ignored, so an earlier accepted declaration of the same property still
+applies. Property names are case-insensitive. Inline `style` attributes are not read, although a browser lets them
+override class rules.
+
+Everything else contributes nothing: other selectors, such as element, identifier, compound, descendant and pseudo-class
+selectors, at-rules and their blocks, nested rules, `url()` and color functions, `!important`, other properties and
+`style` elements elsewhere in the document. Comments are skipped and quoted strings are read as empty. A stylesheet that
+contains a backslash, which can start a CSS escape, contributes no rule, and an unterminated block ends the rules of its
+stylesheet. When the stylesheets exceed 64 KiB or 1,024 class selectors, or an element carries more than eight class
+names, no class rule applies to the document or to that element, as if the stylesheets or the class names were absent.
+Markup that class rules grow beyond 256 KiB rejects the document, like any other output over the limit.
 
 ## Document limits
 

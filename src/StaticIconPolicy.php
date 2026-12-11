@@ -11,10 +11,10 @@ use function strtolower;
 use function trim;
 
 /**
- * Defines the elements, text and literal attribute values that a static icon keeps.
+ * Defines the elements, text, literal attribute values and stylesheet declarations that a static icon keeps.
  *
- * Callers pass unprefixed local names after checking that elements belong to the SVG namespace and that attributes
- * are unqualified.
+ * Callers pass unprefixed local names after checking that elements belong to the SVG namespace, or are labels without
+ * a namespace, and that attributes are unqualified.
  */
 final class StaticIconPolicy
 {
@@ -139,19 +139,8 @@ final class StaticIconPolicy
             'rx', 'ry' => in_array($element, ['ellipse', 'rect'], true) && Geometry::isLength($value, true),
             'x1', 'x2', 'y1', 'y2' => $element === 'line' && Geometry::isLength($value),
             'pathLength' => in_array($element, self::SHAPES, true) && Geometry::numberInRange($value, 0),
-            'fill', 'stroke' => in_array(strtolower($value), self::COLORS, true)
-                || preg_match('~\A\#(?:[a-fA-F0-9]{3,4}|[a-fA-F0-9]{6}|[a-fA-F0-9]{8})\z~', $value) === 1,
-            'fill-rule', 'clip-rule' => in_array($value, ['nonzero', 'evenodd'], true),
-            'opacity', 'fill-opacity', 'stroke-opacity' => Geometry::numberInRange($value, 0, 1),
-            'stroke-width' => Geometry::isLength($value, true),
-            'stroke-linecap' => in_array($value, ['butt', 'round', 'square'], true),
-            'stroke-linejoin' => in_array($value, ['miter', 'round', 'bevel'], true),
-            'stroke-miterlimit' => Geometry::numberInRange($value, 1),
-            'stroke-dasharray' => $value === 'none' || Geometry::isDashArray($value),
-            'stroke-dashoffset' => Geometry::isLength($value),
-            'vector-effect' => in_array($value, ['none', 'non-scaling-stroke'], true),
             'transform' => Geometry::isTransform($value),
-            default => false,
+            default => self::allowsDeclaration($name, $value),
         };
     }
 
@@ -172,6 +161,38 @@ final class StaticIconPolicy
         }
 
         return in_array($parent, self::CONTAINERS, true) && in_array($child, ['g', ...self::SHAPES], true);
+    }
+
+    /**
+     * Validates a stylesheet declaration that a class rule may turn into a presentation attribute.
+     *
+     * The accepted properties are the paint, fill, stroke, opacity and `vector-effect` presentation attributes, with
+     * the value grammar that {@see allowsAttribute()} applies to them on every element that accepts them. Geometry,
+     * `transform` and any other property are not accepted from a stylesheet.
+     *
+     * @param string $property Lowercase property name.
+     * @param string $value Declared value without surrounding whitespace.
+     *
+     * @return bool `true` if the declaration may become a presentation attribute, `false` otherwise.
+     *
+     * @see https://www.w3.org/TR/SVG2/styling.html#PresentationAttributes
+     */
+    public static function allowsDeclaration(string $property, string $value): bool
+    {
+        return match ($property) {
+            'fill', 'stroke' => in_array(strtolower($value), self::COLORS, true)
+                || preg_match('~\A\#(?:[a-fA-F0-9]{3,4}|[a-fA-F0-9]{6}|[a-fA-F0-9]{8})\z~', $value) === 1,
+            'fill-rule', 'clip-rule' => in_array($value, ['nonzero', 'evenodd'], true),
+            'opacity', 'fill-opacity', 'stroke-opacity' => Geometry::numberInRange($value, 0, 1),
+            'stroke-width' => Geometry::isLength($value, true),
+            'stroke-linecap' => in_array($value, ['butt', 'round', 'square'], true),
+            'stroke-linejoin' => in_array($value, ['miter', 'round', 'bevel'], true),
+            'stroke-miterlimit' => Geometry::numberInRange($value, 1),
+            'stroke-dasharray' => $value === 'none' || Geometry::isDashArray($value),
+            'stroke-dashoffset' => Geometry::isLength($value),
+            'vector-effect' => in_array($value, ['none', 'non-scaling-stroke'], true),
+            default => false,
+        };
     }
 
     /**

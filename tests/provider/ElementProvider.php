@@ -21,8 +21,44 @@ final class ElementProvider
                 '<title>a<desc>b</desc></title>',
                 '<title>a</title>',
             ],
+            'attributes on a label without a namespace' => [
+                '<title xmlns="" class="a" fill="red" xml:lang="en">a</title>',
+                '<title>a</title>',
+            ],
+            'description without a namespace inside a shape' => [
+                '<path><desc xmlns="">a</desc></path>',
+                '<path><desc>a</desc></path>',
+            ],
             'element in another namespace' => [
                 '<x:g xmlns:x="urn:example:x"><rect/></x:g>',
+                '',
+            ],
+            'elements inside a label without a namespace' => [
+                '<title xmlns="">a<b>c</b><s:g xmlns:s="http://www.w3.org/2000/svg"/><title>d</title>e</title>',
+                '<title>ae</title>',
+            ],
+            'group without a namespace' => [
+                '<g xmlns=""><title>a</title><s:rect xmlns:s="http://www.w3.org/2000/svg"/></g>',
+                '',
+            ],
+            'label in another default namespace' => [
+                '<title xmlns="urn:example:x">a</title>',
+                '',
+            ],
+            'label without a namespace' => [
+                '<title xmlns="">a</title>',
+                '<title>a</title>',
+            ],
+            'label without a namespace inside a discarded element' => [
+                '<metadata><title xmlns="">a</title></metadata>',
+                '',
+            ],
+            'prefixed label in another namespace' => [
+                '<x:title xmlns:x="urn:example:x">a</x:title><x:desc xmlns:x="urn:example:x">b</x:desc>',
+                '',
+            ],
+            'shape without a namespace' => [
+                '<rect xmlns="" width="1"/>',
                 '',
             ],
             'group inside a group' => [

@@ -68,6 +68,51 @@ echo (new Sanitizer())->sanitize($input);
 // <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><circle cx="8" cy="8" r="4"/></svg>
 ```
 
+## Keep the paint of an editor export with class rules
+
+Design tools such as Adobe Illustrator paint shapes through a `<style>` element and `class` attributes. Simple class
+rules become presentation attributes, and a rule overrides the presentation attribute of the same name. The stylesheet
+and the classes are removed.
+
+```php
+<?php
+
+declare(strict_types=1);
+
+use uiawesome\svgsanitizer\Sanitizer;
+
+$input = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">'
+    . '<style type="text/css">.st0{fill:#40B3D8;} .st1{fill-rule:evenodd;clip-rule:evenodd;fill:#F18A2A;}</style>'
+    . '<path class="st0" d="M0 0h8v8H0z"/>'
+    . '<path class="st1" fill="black" d="M8 8h8v8H8z"/></svg>';
+
+echo (new Sanitizer())->sanitize($input);
+// <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M0 0h8v8H0z" fill="#40B3D8"/><path d="M8 8h8v8H8z" fill-rule="evenodd" clip-rule="evenodd" fill="#F18A2A"/></svg>
+```
+
+Only rules whose selector is one class or a list of classes, and only paint, fill, stroke and opacity declarations with
+values the attribute grammar accepts, are applied. The README section [Class rules](../README.md#class-rules) lists the
+accepted subset and its limits.
+
+## Keep a label written without a namespace
+
+Some icon sets export the label as `<title xmlns="">`. A `title` or `desc` without a namespace inside the root, a group
+or a shape is kept as an SVG label with its direct text.
+
+```php
+<?php
+
+declare(strict_types=1);
+
+use uiawesome\svgsanitizer\Sanitizer;
+
+$input = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">'
+    . '<title xmlns="">Lantern</title><path d="M1 2L3 4"/></svg>';
+
+echo (new Sanitizer())->sanitize($input);
+// <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><title>Lantern</title><path d="M1 2L3 4"/></svg>
+```
+
 ## Handle a rejected document
 
 A DTD, malformed XML, a different encoding, a root outside the SVG namespace, or a document limit violation returns

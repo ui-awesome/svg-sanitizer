@@ -6,6 +6,8 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## 0.1.1 Under development
 
+- feat: resolve paint from simple stylesheet class rules and keep `title` and `desc` labels without a namespace.
+
 ## 0.1.0 December 10, 2026
 
 - feat: initial development release.
