@@ -120,7 +120,7 @@ final class ClassRuleProvider
                 $style('*{fill:red}'),
             ],
             'unterminated block' => [
-                $style('.a{fill:red}'),
+                $style('.a{fill:red'),
             ],
             'value outside its range' => [
                 $style('.a{opacity:1.5;stroke-width:-1}'),
