@@ -20,16 +20,30 @@ use uiawesome\svgsanitizer\Sanitizer;
 #[Warmup(1)]
 final class SanitizerBench
 {
+    /**
+     * Sanitizer under measurement, built once so that its construction stays out of the counted region.
+     */
     private readonly Sanitizer $sanitizer;
+
+    /**
+     * Document that {@see prepare()} built.
+     */
     private string $svg = '';
 
+    /**
+     * @param Meter $meter Meter that pauses the count while the document is copied.
+     */
     public function __construct(private readonly Meter $meter)
     {
         $this->sanitizer = new Sanitizer();
     }
 
     /**
+     * Sanitizes the document of a case.
+     *
      * @param string $document Name of the document that {@see prepare()} built.
+     *
+     * @return false|string Rebuilt icon markup, or `false` if the document is rejected.
      */
     #[DataProvider('documents')]
     public function benchSanitize(string $document): string|false
@@ -44,6 +58,8 @@ final class SanitizerBench
     }
 
     /**
+     * Provides every document of the corpus, keyed by name.
+     *
      * @phpstan-return iterable<string, array{string}>
      */
     public static function documents(): iterable
@@ -55,6 +71,8 @@ final class SanitizerBench
 
     /**
      * Builds the document outside the counted region and checks that it takes the intended branch.
+     *
+     * @param string $document Name of the document to build.
      */
     #[Before]
     public function prepare(string $document): void
