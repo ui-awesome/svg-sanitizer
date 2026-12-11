@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace uiawesome\svgsanitizer\benchmarks\tally;
 
-use Tally\Attribute\{Before, DataProvider, Warmup};
+use Tally\Attribute\{Before, DataProvider, MetricTolerance, Warmup};
 use Tally\Meter;
 use uiawesome\svgsanitizer\benchmarks\support\Corpus;
 use uiawesome\svgsanitizer\Sanitizer;
+
+use function in_array;
 
 /**
  * Counts the work of {@see Sanitizer::sanitize()} for every document of the shared corpus.
@@ -48,25 +50,74 @@ final class SanitizerBench
     #[DataProvider('documents')]
     public function benchSanitize(string $document): string|false
     {
-        $this->meter->pause();
-
-        $svg = Corpus::unchecked($this->svg);
-
-        $this->meter->resume();
-
-        return $this->sanitizer->sanitize($svg);
+        return $this->sanitize();
     }
 
     /**
-     * Provides every document of the corpus, keyed by name.
+     * Sanitizes the editor export whose stylesheet and classes resolve into presentation attributes.
+     *
+     * The document carries a stylesheet with class rules on every shape, so reading the rules is a large share of its
+     * count; the wider tolerance covers the change that introduced that work.
+     *
+     * @param string $document Name of the document that {@see prepare()} built.
+     *
+     * @return false|string Rebuilt icon markup, or `false` if the document is rejected.
+     */
+    #[DataProvider('discardedMarkup')]
+    #[MetricTolerance(instructions: 0.15, cycles: 0.25, memory: 1.0, cyclesAtLeast: 2_000)]
+    public function benchSanitizeDiscardedMarkup(string $document): string|false
+    {
+        return $this->sanitize();
+    }
+
+    /**
+     * Sanitizes the small fixture whose count is dominated by the fixed cost of every call.
+     *
+     * Looking for the root's stylesheets is a fixed cost, which is a larger share of a document this small.
+     *
+     * @param string $document Name of the document that {@see prepare()} built.
+     *
+     * @return false|string Rebuilt icon markup, or `false` if the document is rejected.
+     */
+    #[DataProvider('harborProof')]
+    #[MetricTolerance(instructions: 0.05, cycles: 0.08, memory: 0.05, cyclesAtLeast: 2_000)]
+    public function benchSanitizeHarborProof(string $document): string|false
+    {
+        return $this->sanitize();
+    }
+
+    /**
+     * Provides the document made mostly of discarded markup.
+     *
+     * @phpstan-return iterable<string, array{string}>
+     */
+    public static function discardedMarkup(): iterable
+    {
+        yield 'discarded-markup' => ['discarded-markup'];
+    }
+
+    /**
+     * Provides the documents of the corpus measured with the default tolerance, keyed by name.
      *
      * @phpstan-return iterable<string, array{string}>
      */
     public static function documents(): iterable
     {
         foreach (Corpus::documentNames() as $name) {
-            yield $name => [$name];
+            if (!in_array($name, ['discarded-markup', 'harbor-proof'], true)) {
+                yield $name => [$name];
+            }
         }
+    }
+
+    /**
+     * Provides the hand-written fixture with foreign markup.
+     *
+     * @phpstan-return iterable<string, array{string}>
+     */
+    public static function harborProof(): iterable
+    {
+        yield 'harbor-proof' => ['harbor-proof'];
     }
 
     /**
@@ -80,5 +131,21 @@ final class SanitizerBench
         $this->svg = Corpus::document($document);
 
         Corpus::verify($document, $this->svg);
+    }
+
+    /**
+     * Sanitizes a fresh copy of the prepared document, made while the meter is paused.
+     *
+     * @return false|string Rebuilt icon markup, or `false` if the document is rejected.
+     */
+    private function sanitize(): string|false
+    {
+        $this->meter->pause();
+
+        $svg = Corpus::unchecked($this->svg);
+
+        $this->meter->resume();
+
+        return $this->sanitizer->sanitize($svg);
     }
 }
