@@ -15,7 +15,6 @@ use function strcmp;
 use function strlen;
 use function strspn;
 use function strtolower;
-use function substr;
 use function trim;
 
 /**
@@ -168,34 +167,40 @@ final class Geometry
         }
 
         $offset = 0;
-        $arguments = 2;
-        $arc = false;
         $groups = 0;
+
+        // The value starts with a moveto, so the first pass reads it as its command.
+        $command = $first;
 
         while ($offset < strlen($value)) {
             if (++$groups > self::MAX_PATH_GROUPS) {
                 return false;
             }
 
-            $command = $value[$offset];
-
-            $explicit = isset(self::PATH_ARGUMENTS[$command]);
+            $explicit = isset(self::PATH_ARGUMENTS[$value[$offset]]);
 
             if ($explicit) {
-                $arguments = self::PATH_ARGUMENTS[$command];
-
-                $arc = $command === 'A' || $command === 'a';
+                $command = $value[$offset];
                 ++$offset;
 
                 $offset += strspn($value, self::WHITESPACE, $offset);
-            } elseif ($arguments === 0) {
-                // A closepath has no arguments to repeat. Without this exit the group limit still rejects the path, but
-                // only after 4,096 passes that consume nothing.
-                // @infection-ignore-all Equivalent result: the group limit rejects the same paths.
+            }
+
+            $arguments = self::PATH_ARGUMENTS[$command];
+
+            if ($arguments === 0) {
+                // A closepath has no arguments to read, so no group can repeat it.
+                if ($explicit) {
+                    continue;
+                }
+
                 return false;
             }
 
-            for ($index = 0; $index < $arguments; ++$index) {
+            $arc = $command === 'A' || $command === 'a';
+            $index = 0;
+
+            do {
                 // The grammar forbids a comma between a command letter and its first argument.
                 if ($index > 0 || !$explicit) {
                     self::readSeparator($value, $offset);
@@ -212,7 +217,7 @@ final class Geometry
                 } elseif (!self::readNumber($value, $offset, $arc && $index < 2 ? 0 : null)) {
                     return false;
                 }
-            }
+            } while (++$index < $arguments);
 
             $offset += strspn($value, self::WHITESPACE, $offset);
         }
@@ -343,7 +348,8 @@ final class Geometry
 
         $limit = (string) $bound;
 
-        $integerDigits = strlen($digits) - strlen($fraction) + (int) ($scientific[1] ?? '0');
+        // Without an exponent the cast reads the empty string as zero.
+        $integerDigits = strlen($digits) - strlen($fraction) + (int) ($scientific[1] ?? '');
 
         if ($integerDigits !== strlen($limit)) {
             return $integerDigits <=> strlen($limit);

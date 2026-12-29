@@ -141,184 +141,345 @@ final class ClassRuleProvider
                 "{$open}<style>.a{fill:red;stroke:navy;fill-rule:evenodd;clip-rule:nonzero;opacity:.5;fill-opacity:0;"
                 . 'stroke-opacity:1;stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:4;'
                 . "stroke-dasharray:2 1;stroke-dashoffset:-1;vector-effect:non-scaling-stroke}</style>{$path}</svg>",
-                "{$open}<path d=\"M0 0\" fill=\"red\" stroke=\"navy\" fill-rule=\"evenodd\" clip-rule=\"nonzero\""
-                . ' opacity=".5" fill-opacity="0" stroke-opacity="1" stroke-width="1.5px" stroke-linecap="round"'
-                . ' stroke-linejoin="bevel" stroke-miterlimit="4" stroke-dasharray="2 1" stroke-dashoffset="-1"'
-                . ' vector-effect="non-scaling-stroke"/></svg>',
+                "{$open}<path d=\"M0 0\" fill=\"red\" stroke=\"navy\" fill-rule=\"evenodd\" clip-rule=\"nonzero\" opacity=\".5\" fill-opacity=\"0\" stroke-opacity=\"1\" stroke-width=\"1.5px\" stroke-linecap=\"round\" stroke-linejoin=\"bevel\" stroke-miterlimit=\"4\" stroke-dasharray=\"2 1\" stroke-dashoffset=\"-1\" vector-effect=\"non-scaling-stroke\"/></svg>",
             ],
             'at-rule statement after a rule' => [
-                "{$open}<style>.b{stroke:navy} @import \"theme.css\"; .a{fill:red}</style>{$path}</svg>",
-                "{$open}<path d=\"M0 0\" fill=\"red\" stroke=\"navy\"/></svg>",
+                <<<SVG
+                {$open}<style>.b{stroke:navy} @import "theme.css"; .a{fill:red}</style>{$path}</svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" fill="red" stroke="navy"/></svg>
+                SVG,
             ],
             'at-rule statement before the rule' => [
-                "{$open}<style> @import \"theme.css\"; .a{fill:red}</style>{$path}</svg>",
-                "{$open}<path d=\"M0 0\" fill=\"red\"/></svg>",
+                <<<SVG
+                {$open}<style> @import "theme.css"; .a{fill:red}</style>{$path}</svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" fill="red"/></svg>
+                SVG,
             ],
             'backslash in another style element' => [
-                "{$open}<style>.a{fill:red}</style><style>.b{content:\"\\\"\"}</style>{$path}</svg>",
-                "{$open}<path d=\"M0 0\" fill=\"red\"/></svg>",
+                <<<SVG
+                {$open}<style>.a{fill:red}</style><style>.b{content:"\\""}</style>{$path}</svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" fill="red"/></svg>
+                SVG,
             ],
             'braces and semicolons inside strings' => [
-                "{$open}<style>.b{content:\"}{\"}.a{font-family:'Sans;Serif';fill:red}</style>{$path}</svg>",
-                "{$open}<path d=\"M0 0\" fill=\"red\"/></svg>",
+                <<<SVG
+                {$open}<style>.b{content:"}{"}.a{font-family:'Sans;Serif';fill:red}</style>{$path}</svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" fill="red"/></svg>
+                SVG,
             ],
             'CDATA section in the style element' => [
-                "{$open}<style><![CDATA[.a{fill:red}]]></style>{$path}</svg>",
-                "{$open}<path d=\"M0 0\" fill=\"red\"/></svg>",
+                <<<SVG
+                {$open}<style><![CDATA[.a{fill:red}]]></style>{$path}</svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" fill="red"/></svg>
+                SVG,
             ],
             'class list with unknown names' => [
-                "{$open}<style>.a{fill:red}</style><path class=\"x a y\" d=\"M0 0\"/></svg>",
-                "{$open}<path d=\"M0 0\" fill=\"red\"/></svg>",
+                <<<SVG
+                {$open}<style>.a{fill:red}</style><path class="x a y" d="M0 0"/></svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" fill="red"/></svg>
+                SVG,
             ],
             'class name with a hyphen and an underscore' => [
-                "{$open}<style>.-cls_1-a{fill:red}</style><path class=\"-cls_1-a\" d=\"M0 0\"/></svg>",
-                "{$open}<path d=\"M0 0\" fill=\"red\"/></svg>",
+                <<<SVG
+                {$open}<style>.-cls_1-a{fill:red}</style><path class="-cls_1-a" d="M0 0"/></svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" fill="red"/></svg>
+                SVG,
             ],
             'class on a group' => [
-                "{$open}<style>.a{stroke:navy;stroke-width:2}</style><g class=\"a\"><path d=\"M0 0\"/></g></svg>",
-                "{$open}<g stroke=\"navy\" stroke-width=\"2\"><path d=\"M0 0\"/></g></svg>",
+                <<<SVG
+                {$open}<style>.a{stroke:navy;stroke-width:2}</style><g class="a"><path d="M0 0"/></g></svg>
+                SVG,
+                <<<SVG
+                {$open}<g stroke="navy" stroke-width="2"><path d="M0 0"/></g></svg>
+                SVG,
             ],
             'class on a label' => [
-                "{$open}<style>.a{fill:red}</style><title class=\"a\">Map</title></svg>",
-                "{$open}<title>Map</title></svg>",
+                <<<SVG
+                {$open}<style>.a{fill:red}</style><title class="a">Map</title></svg>
+                SVG,
+                <<<SVG
+                {$open}<title>Map</title></svg>
+                SVG,
             ],
             'class on the root' => [
                 '<svg xmlns="' . TestCase::SVG_NAMESPACE . '" class="a"><style>.a{fill:red}</style></svg>',
                 '<svg xmlns="' . TestCase::SVG_NAMESPACE . '" fill="red"/>',
             ],
             'classes combine their properties' => [
-                "{$open}<style>.a{fill:red}.b{stroke:navy}</style><path class=\"a b\" d=\"M0 0\"/></svg>",
-                "{$open}<path d=\"M0 0\" fill=\"red\" stroke=\"navy\"/></svg>",
+                <<<SVG
+                {$open}<style>.a{fill:red}.b{stroke:navy}</style><path class="a b" d="M0 0"/></svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" fill="red" stroke="navy"/></svg>
+                SVG,
             ],
             'comment between the selector and the block' => [
-                "{$open}<style>.a/* note */{fill:red}</style>{$path}</svg>",
-                "{$open}<path d=\"M0 0\" fill=\"red\"/></svg>",
+                <<<SVG
+                {$open}<style>.a/* note */{fill:red}</style>{$path}</svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" fill="red"/></svg>
+                SVG,
             ],
             'comment inside a property name' => [
-                "{$open}<style>.a{fi/**/ll:red;stroke:navy}</style>{$path}</svg>",
-                "{$open}<path d=\"M0 0\" stroke=\"navy\"/></svg>",
+                <<<SVG
+                {$open}<style>.a{fi/**/ll:red;stroke:navy}</style>{$path}</svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" stroke="navy"/></svg>
+                SVG,
             ],
             'comment that hides a rule' => [
-                "{$open}<style>/* .a{fill:blue} */.a{fill:red}</style>{$path}</svg>",
-                "{$open}<path d=\"M0 0\" fill=\"red\"/></svg>",
+                <<<SVG
+                {$open}<style>/* .a{fill:blue} */.a{fill:red}</style>{$path}</svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" fill="red"/></svg>
+                SVG,
             ],
             'declaration after a rejected one' => [
-                "{$open}<style>.a{fill:url(#paint);stroke:navy}</style>{$path}</svg>",
-                "{$open}<path d=\"M0 0\" stroke=\"navy\"/></svg>",
+                <<<SVG
+                {$open}<style>.a{fill:url(#paint);stroke:navy}</style>{$path}</svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" stroke="navy"/></svg>
+                SVG,
             ],
             'declaration without a value' => [
-                "{$open}<style>.a{fill:;fill-rule}</style>{$path}</svg>",
-                "{$open}<path d=\"M0 0\"/></svg>",
+                <<<SVG
+                {$open}<style>.a{fill:;fill-rule}</style>{$path}</svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0"/></svg>
+                SVG,
             ],
             'duplicate class name on the element' => [
-                "{$open}<style>.a{fill:red}</style><path class=\"a a\" d=\"M0 0\"/></svg>",
-                "{$open}<path d=\"M0 0\" fill=\"red\"/></svg>",
+                <<<SVG
+                {$open}<style>.a{fill:red}</style><path class="a a" d="M0 0"/></svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" fill="red"/></svg>
+                SVG,
             ],
             'later declaration in the same rule' => [
-                "{$open}<style>.a{fill:red;fill:blue}</style>{$path}</svg>",
-                "{$open}<path d=\"M0 0\" fill=\"blue\"/></svg>",
+                <<<SVG
+                {$open}<style>.a{fill:red;fill:blue}</style>{$path}</svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" fill="blue"/></svg>
+                SVG,
             ],
             'later rejected declaration keeps the earlier one' => [
-                "{$open}<style>.a{fill:red;fill:url(#paint)}.a{fill:rgb(0,0,0)}</style>{$path}</svg>",
-                "{$open}<path d=\"M0 0\" fill=\"red\"/></svg>",
+                <<<SVG
+                {$open}<style>.a{fill:red;fill:url(#paint)}.a{fill:rgb(0,0,0)}</style>{$path}</svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" fill="red"/></svg>
+                SVG,
             ],
             'later rule for the same class' => [
-                "{$open}<style>.a{fill:red}.a{fill:blue}</style>{$path}</svg>",
-                "{$open}<path d=\"M0 0\" fill=\"blue\"/></svg>",
+                <<<SVG
+                {$open}<style>.a{fill:red}.a{fill:blue}</style>{$path}</svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" fill="blue"/></svg>
+                SVG,
             ],
             'later rule wins over the order of class names' => [
-                "{$open}<style>.a{fill:red}.b{fill:blue}</style><path class=\"b a\" d=\"M0 0\"/>"
+                $open . '<style>.a{fill:red}.b{fill:blue}</style><path class="b a" d="M0 0"/>'
                 . '<path class="a b" d="M1 1"/></svg>',
-                "{$open}<path d=\"M0 0\" fill=\"blue\"/><path d=\"M1 1\" fill=\"blue\"/></svg>",
+                <<<SVG
+                {$open}<path d="M0 0" fill="blue"/><path d="M1 1" fill="blue"/></svg>
+                SVG,
             ],
             'later style element' => [
-                "{$open}<style>.a{fill:red;stroke:navy}</style><style>.a{fill:blue}</style>{$path}</svg>",
-                "{$open}<path d=\"M0 0\" fill=\"blue\" stroke=\"navy\"/></svg>",
+                <<<SVG
+                {$open}<style>.a{fill:red;stroke:navy}</style><style>.a{fill:blue}</style>{$path}</svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" fill="blue" stroke="navy"/></svg>
+                SVG,
             ],
             'line break inside a dash array' => [
-                "{$open}<style>.a{stroke-dasharray:2\n\t1}</style>{$path}</svg>",
-                "{$open}<path d=\"M0 0\" stroke-dasharray=\"2&#10;&#9;1\"/></svg>",
+                <<<SVG
+                {$open}<style>.a{stroke-dasharray:2\n\t1}</style>{$path}</svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" stroke-dasharray="2&#10;&#9;1"/></svg>
+                SVG,
             ],
             'nested style element text' => [
-                "{$open}<style>.a{fill:red}<g>.a{fill:blue}</g></style>{$path}</svg>",
-                "{$open}<path d=\"M0 0\" fill=\"red\"/></svg>",
+                <<<SVG
+                {$open}<style>.a{fill:red}<g>.a{fill:blue}</g></style>{$path}</svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" fill="red"/></svg>
+                SVG,
             ],
             'other attributes beside the class' => [
-                "{$open}<style>.a{fill:red}</style><path stroke=\"navy\" class=\"a\" d=\"M0 0\"/></svg>",
-                "{$open}<path stroke=\"navy\" d=\"M0 0\" fill=\"red\"/></svg>",
+                <<<SVG
+                {$open}<style>.a{fill:red}</style><path stroke="navy" class="a" d="M0 0"/></svg>
+                SVG,
+                <<<SVG
+                {$open}<path stroke="navy" d="M0 0" fill="red"/></svg>
+                SVG,
             ],
             'prefixed style element in the SVG namespace' => [
                 '<s:svg xmlns:s="' . TestCase::SVG_NAMESPACE . '"><s:style>.a{fill:red}</s:style>'
                 . '<s:path class="a" d="M0 0"/></s:svg>',
-                "{$open}<path d=\"M0 0\" fill=\"red\"/></svg>",
+                <<<SVG
+                {$open}<path d="M0 0" fill="red"/></svg>
+                SVG,
             ],
             'rule after an at-rule block' => [
-                "{$open}<style>@media print{.a{fill:blue}}.a{fill:red}</style>{$path}</svg>",
-                "{$open}<path d=\"M0 0\" fill=\"red\"/></svg>",
+                <<<SVG
+                {$open}<style>@media print{.a{fill:blue}}.a{fill:red}</style>{$path}</svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" fill="red"/></svg>
+                SVG,
             ],
             'rule overrides a presentation attribute' => [
-                "{$open}<style>.a{fill:red}</style><path fill=\"blue\" class=\"a\" d=\"M0 0\"/></svg>",
-                "{$open}<path d=\"M0 0\" fill=\"red\"/></svg>",
+                <<<SVG
+                {$open}<style>.a{fill:red}</style><path fill="blue" class="a" d="M0 0"/></svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" fill="red"/></svg>
+                SVG,
             ],
             'rule replaces a rejected presentation attribute' => [
-                "{$open}<style>.a{fill:red}</style><path fill=\"url(#paint)\" class=\"a\" d=\"M0 0\"/></svg>",
-                "{$open}<path d=\"M0 0\" fill=\"red\"/></svg>",
+                <<<SVG
+                {$open}<style>.a{fill:red}</style><path fill="url(#paint)" class="a" d="M0 0"/></svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" fill="red"/></svg>
+                SVG,
             ],
             'rule after an unterminated comment' => [
-                "{$open}<style>.a{fill:red}/* .a{fill:blue}</style>{$path}</svg>",
-                "{$open}<path d=\"M0 0\" fill=\"red\"/></svg>",
+                <<<SVG
+                {$open}<style>.a{fill:red}/* .a{fill:blue}</style>{$path}</svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" fill="red"/></svg>
+                SVG,
             ],
             'selector list' => [
-                "{$open}<style>.a , .b,.c{fill:red}</style><rect class=\"b\"/><rect class=\"c\"/></svg>",
-                "{$open}<rect fill=\"red\"/><rect fill=\"red\"/></svg>",
+                <<<SVG
+                {$open}<style>.a , .b,.c{fill:red}</style><rect class="b"/><rect class="c"/></svg>
+                SVG,
+                <<<SVG
+                {$open}<rect fill="red"/><rect fill="red"/></svg>
+                SVG,
             ],
             'style element after the styled element' => [
-                "{$open}{$path}<style>.a{fill:red}</style></svg>",
-                "{$open}<path d=\"M0 0\" fill=\"red\"/></svg>",
+                <<<SVG
+                {$open}{$path}<style>.a{fill:red}</style></svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" fill="red"/></svg>
+                SVG,
             ],
             'text split by a comment and a CDATA section' => [
-                "{$open}<style>.a{fi<!-- note -->ll:red}<![CDATA[.b{stroke:navy}]]></style>{$path}</svg>",
-                "{$open}<path d=\"M0 0\" fill=\"red\" stroke=\"navy\"/></svg>",
+                <<<SVG
+                {$open}<style>.a{fi<!-- note -->ll:red}<![CDATA[.b{stroke:navy}]]></style>{$path}</svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" fill="red" stroke="navy"/></svg>
+                SVG,
             ],
             'semicolon after a closing character without an opening one' => [
-                "{$open}<style>.a{--u:);fill:red}</style><path class=\"a\" fill=\"blue\" d=\"M0 0\"/></svg>",
-                "{$open}<path d=\"M0 0\" fill=\"red\"/></svg>",
+                <<<SVG
+                {$open}<style>.a{--u:);fill:red}</style><path class="a" fill="blue" d="M0 0"/></svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" fill="red"/></svg>
+                SVG,
             ],
             'semicolon after a closing character of another kind' => [
-                "{$open}<style>.a{--u:(];fill:red;stroke:navy}</style><path class=\"a\" fill=\"blue\" d=\"M0 0\"/></svg>",
-                "{$open}<path d=\"M0 0\" fill=\"red\" stroke=\"navy\"/></svg>",
+                <<<SVG
+                {$open}<style>.a{--u:(];fill:red;stroke:navy}</style><path class="a" fill="blue" d="M0 0"/></svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" fill="red" stroke="navy"/></svg>
+                SVG,
             ],
             'semicolon after a parenthesized value' => [
-                "{$open}<style>.a{fill:rgb(0,0,0);stroke:navy}</style><path class=\"a\" fill=\"blue\" d=\"M0 0\"/></svg>",
-                "{$open}<path fill=\"blue\" d=\"M0 0\" stroke=\"navy\"/></svg>",
+                <<<SVG
+                {$open}<style>.a{fill:rgb(0,0,0);stroke:navy}</style><path class="a" fill="blue" d="M0 0"/></svg>
+                SVG,
+                <<<SVG
+                {$open}<path fill="blue" d="M0 0" stroke="navy"/></svg>
+                SVG,
             ],
             'semicolons inside an unclosed parenthesis' => [
-                "{$open}<style>.a{stroke:navy;--u:(;fill:red}</style><path class=\"a\" fill=\"blue\" d=\"M0 0\"/></svg>",
-                "{$open}<path fill=\"blue\" d=\"M0 0\" stroke=\"navy\"/></svg>",
+                <<<SVG
+                {$open}<style>.a{stroke:navy;--u:(;fill:red}</style><path class="a" fill="blue" d="M0 0"/></svg>
+                SVG,
+                <<<SVG
+                {$open}<path fill="blue" d="M0 0" stroke="navy"/></svg>
+                SVG,
             ],
             'semicolons inside nested parentheses' => [
-                "{$open}<style>.a{--u:((;);fill:red;);stroke:navy}</style><path class=\"a\" fill=\"blue\" d=\"M0 0\"/></svg>",
-                "{$open}<path fill=\"blue\" d=\"M0 0\" stroke=\"navy\"/></svg>",
+                <<<SVG
+                {$open}<style>.a{--u:((;);fill:red;);stroke:navy}</style><path class="a" fill="blue" d="M0 0"/></svg>
+                SVG,
+                <<<SVG
+                {$open}<path fill="blue" d="M0 0" stroke="navy"/></svg>
+                SVG,
             ],
             'semicolons inside parentheses' => [
-                "{$open}<style>.a{--u:(;fill:red;);stroke:navy}</style><path class=\"a\" fill=\"blue\" d=\"M0 0\"/></svg>",
-                "{$open}<path fill=\"blue\" d=\"M0 0\" stroke=\"navy\"/></svg>",
+                <<<SVG
+                {$open}<style>.a{--u:(;fill:red;);stroke:navy}</style><path class="a" fill="blue" d="M0 0"/></svg>
+                SVG,
+                <<<SVG
+                {$open}<path fill="blue" d="M0 0" stroke="navy"/></svg>
+                SVG,
             ],
             'semicolons inside square brackets' => [
-                "{$open}<style>.a{--u:[;fill:red;];stroke:navy}</style><path class=\"a\" fill=\"blue\" d=\"M0 0\"/></svg>",
-                "{$open}<path fill=\"blue\" d=\"M0 0\" stroke=\"navy\"/></svg>",
+                <<<SVG
+                {$open}<style>.a{--u:[;fill:red;];stroke:navy}</style><path class="a" fill="blue" d="M0 0"/></svg>
+                SVG,
+                <<<SVG
+                {$open}<path fill="blue" d="M0 0" stroke="navy"/></svg>
+                SVG,
             ],
             'type attribute in upper case' => [
-                "{$open}<style type=\"TEXT/CSS\">.a{fill:red}</style>{$path}</svg>",
-                "{$open}<path d=\"M0 0\" fill=\"red\"/></svg>",
+                <<<SVG
+                {$open}<style type="TEXT/CSS">.a{fill:red}</style>{$path}</svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" fill="red"/></svg>
+                SVG,
             ],
             'unterminated block in another style element' => [
-                "{$open}<style>.a{fill:red}</style><style>.b{stroke:navy</style>{$path}</svg>",
-                "{$open}<path d=\"M0 0\" fill=\"red\"/></svg>",
+                <<<SVG
+                {$open}<style>.a{fill:red}</style><style>.b{stroke:navy</style>{$path}</svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" fill="red"/></svg>
+                SVG,
             ],
             'whitespace and property case' => [
-                "{$open}<style>\n\t.a {\n\t\tFILL : Red ;\n\t}\n</style><path class=\" a\t\" d=\"M0 0\"/></svg>",
-                "{$open}<path d=\"M0 0\" fill=\"Red\"/></svg>",
+                <<<SVG
+                {$open}<style>\n\t.a {\n\t\tFILL : Red ;\n\t}\n</style><path class=" a\t" d="M0 0"/></svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0" fill="Red"/></svg>
+                SVG,
             ],
         ];
     }

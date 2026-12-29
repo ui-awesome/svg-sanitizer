@@ -22,7 +22,7 @@ final class ElementTest extends TestCase
     {
         self::assertSame(
             $expected === '' ? self::SVG_EMPTY : self::SVG_OPEN . $expected . '</svg>',
-            (new Sanitizer())->sanitize(self::SVG_OPEN . $content . '</svg>'),
+            new Sanitizer()->sanitize(self::SVG_OPEN . $content . '</svg>'),
             'Only allowed children and label text must remain.',
         );
     }

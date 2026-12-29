@@ -1,9 +1,9 @@
 # Installation
 
-SVG Sanitizer is framework-independent and requires PHP 8.3 or newer with the `dom` and `libxml` extensions.
+SVG Sanitizer is framework-independent and requires PHP `8.4` or newer with the `dom` and `libxml` extensions.
 
 ```bash
-composer require ui-awesome/svg-sanitizer:^0.1
+composer require ui-awesome/svg-sanitizer:^0.2
 ```
 
 The package has no other runtime dependencies. No Yii framework, frontend build, JavaScript assets, or service

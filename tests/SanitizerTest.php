@@ -25,7 +25,7 @@ final class SanitizerTest extends TestCase
     {
         $svg = $prefix . self::SVG_OPEN . '<title>Été</title></svg>';
 
-        $root = self::readIcon((new Sanitizer())->sanitize($svg));
+        $root = self::readIcon(new Sanitizer()->sanitize($svg));
 
         self::assertSame(
             'Été',
@@ -175,7 +175,7 @@ final class SanitizerTest extends TestCase
     {
         self::assertSame(
             $expected,
-            (new Sanitizer())->sanitize($input),
+            new Sanitizer()->sanitize($input),
             'The rebuilt markup must be canonical.',
         );
     }
@@ -342,7 +342,7 @@ final class SanitizerTest extends TestCase
     public function testRejectsInvalidDocuments(string $input): void
     {
         self::assertFalse(
-            (new Sanitizer())->sanitize($input),
+            new Sanitizer()->sanitize($input),
             'The caller must receive a failure result.',
         );
     }
@@ -493,7 +493,7 @@ final class SanitizerTest extends TestCase
             . ' xmlns:x="urn:example:x" xmlns:xlink="http://www.w3.org/1999/xlink"' . $markup . '>'
             . $content . '</svg>';
 
-        $root = self::readIcon((new Sanitizer())->sanitize($input));
+        $root = self::readIcon(new Sanitizer()->sanitize($input));
 
         $kept = [];
 
@@ -557,10 +557,12 @@ final class SanitizerTest extends TestCase
         $input = self::SVG_OPEN . '<script/><style/>';
 
         foreach ($unsupported as $name) {
-            $input .= "<$name><path d=\"M0 0\"/></$name>";
+            $input .= <<<SVG
+                <{$name}><path d="M0 0"/></{$name}>
+                SVG;
         }
 
-        $root = self::readIcon((new Sanitizer())->sanitize($input . '<rect width="2"/></svg>'));
+        $root = self::readIcon(new Sanitizer()->sanitize($input . '<rect width="2"/></svg>'));
 
         self::assertSame(
             1,
@@ -588,6 +590,6 @@ final class SanitizerTest extends TestCase
 
     private static function sanitizeFixture(string $filename): DOMElement
     {
-        return self::readIcon((new Sanitizer())->sanitize(self::fixture($filename)));
+        return self::readIcon(new Sanitizer()->sanitize(self::fixture($filename)));
     }
 }

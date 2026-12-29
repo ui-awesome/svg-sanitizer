@@ -10,6 +10,10 @@
   failOnWarning="true"
   stopOnFailure="false"
 >
+  <extensions>
+    <bootstrap class="uiawesome\svgsanitizer\tests\support\MockerExtension"/>
+  </extensions>
+
   <testsuites>
     <testsuite name="SVGSanitizer">
       <directory>tests</directory>

@@ -2,6 +2,9 @@
 
 This package provides a consistent set of [Composer](https://getcomposer.org/) scripts for local validation.
 
+On PHP 8.6, install `ext-sodium` for the development tools used in CI. Composer checks all platform requirements for
+PHPUnit, PHPStan, ECS, Infection and the dependency check. The sanitizer itself still requires only DOM and libxml.
+
 Tool references:
 
 - [Actionlint](https://github.com/rhysd/actionlint) for GitHub Actions workflow linting.
@@ -11,6 +14,7 @@ Tool references:
 - [EditorConfig Checker](https://github.com/editorconfig-checker/editorconfig-checker) for EditorConfig compliance.
 - [Gitleaks](https://github.com/gitleaks/gitleaks) for secret scanning.
 - [Infection](https://infection.github.io/) for mutation testing.
+- [Internal Mocker](https://github.com/xepozz/internal-mocker) for recording calls to native functions in tests.
 - [Markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2) for Markdown linting.
 - [PHPBench](https://github.com/phpbench/phpbench) for wall-time benchmarks.
 - [PHPStan](https://phpstan.org/) for static analysis.

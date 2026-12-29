@@ -17,65 +17,116 @@ final class MarkupProvider
      */
     public static function serializedIcons(): array
     {
+        $namespace = TestCase::SVG_NAMESPACE;
         $open = TestCase::SVG_OPEN;
 
         return [
             'ampersand and quotes in an accessible label' => [
-                '<svg xmlns="' . TestCase::SVG_NAMESPACE . '" aria-label="Tom &amp; &quot;Jerry&quot; l\'été"/>',
-                '<svg xmlns="' . TestCase::SVG_NAMESPACE . '" aria-label="Tom &amp; &quot;Jerry&quot; l\'été"/>',
+                <<<SVG
+                <svg xmlns="{$namespace}" aria-label="Tom &amp; &quot;Jerry&quot; l'été"/>
+                SVG,
+                <<<SVG
+                <svg xmlns="{$namespace}" aria-label="Tom &amp; &quot;Jerry&quot; l'été"/>
+                SVG,
             ],
             'carriage return reference in a title' => [
-                "{$open}<title>a&#13;b&#xD;</title></svg>",
-                "{$open}<title>a&#13;b&#13;</title></svg>",
+                <<<SVG
+                {$open}<title>a&#13;b&#xD;</title></svg>
+                SVG,
+                <<<SVG
+                {$open}<title>a&#13;b&#13;</title></svg>
+                SVG,
             ],
             'CDATA section with markup characters' => [
-                "{$open}<title><![CDATA[<b>&\"'</b>]]></title></svg>",
-                "{$open}<title>&lt;b&gt;&amp;\"'&lt;/b&gt;</title></svg>",
+                <<<SVG
+                {$open}<title><![CDATA[<b>&"'</b>]]></title></svg>
+                SVG,
+                <<<SVG
+                {$open}<title>&lt;b&gt;&amp;"'&lt;/b&gt;</title></svg>
+                SVG,
             ],
             'double quotes in a single-quoted accessible label' => [
                 '<svg xmlns="' . TestCase::SVG_NAMESPACE . '" aria-label=\'Say "hi"\'/>',
                 '<svg xmlns="' . TestCase::SVG_NAMESPACE . '" aria-label="Say &quot;hi&quot;"/>',
             ],
             'element with content' => [
-                "{$open}<g><rect/><g/></g></svg>",
-                "{$open}<g><rect/><g/></g></svg>",
+                <<<SVG
+                {$open}<g><rect/><g/></g></svg>
+                SVG,
+                <<<SVG
+                {$open}<g><rect/><g/></g></svg>
+                SVG,
             ],
             'element with only discarded content' => [
-                "{$open}<g><script>alert(1)</script></g><title></title><desc><![CDATA[]]></desc></svg>",
-                "{$open}<g/><title/><desc/></svg>",
+                <<<SVG
+                {$open}<g><script>alert(1)</script></g><title></title><desc><![CDATA[]]></desc></svg>
+                SVG,
+                <<<SVG
+                {$open}<g/><title/><desc/></svg>
+                SVG,
             ],
             'label without a namespace' => [
-                "{$open}<title xmlns=\"\">Mark &amp; sign</title><path d=\"M0 0\"/></svg>",
-                "{$open}<title>Mark &amp; sign</title><path d=\"M0 0\"/></svg>",
+                <<<SVG
+                {$open}<title xmlns="">Mark &amp; sign</title><path d="M0 0"/></svg>
+                SVG,
+                <<<SVG
+                {$open}<title>Mark &amp; sign</title><path d="M0 0"/></svg>
+                SVG,
             ],
             'label without a namespace under a prefixed root' => [
                 '<s:svg xmlns:s="' . TestCase::SVG_NAMESPACE . '"><title>Mark</title><desc>Sign</desc>'
                 . '<path d="M0 0"/></s:svg>',
-                "{$open}<title>Mark</title><desc>Sign</desc></svg>",
+                <<<SVG
+                {$open}<title>Mark</title><desc>Sign</desc></svg>
+                SVG,
             ],
             'line break in a source attribute value' => [
-                "{$open}<path d=\"M0 0\nL1\t1\r\n\"/></svg>",
-                "{$open}<path d=\"M0 0 L1 1 \"/></svg>",
+                <<<SVG
+                {$open}<path d="M0 0\nL1\t1\r\n"/></svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="M0 0 L1 1 "/></svg>
+                SVG,
             ],
             'markup characters in a description' => [
-                "{$open}<desc>a &amp; b &lt; c &gt; d &quot;q&quot; &apos;s&apos; ]]&gt;</desc></svg>",
-                "{$open}<desc>a &amp; b &lt; c &gt; d \"q\" 's' ]]&gt;</desc></svg>",
+                <<<SVG
+                {$open}<desc>a &amp; b &lt; c &gt; d &quot;q&quot; &apos;s&apos; ]]&gt;</desc></svg>
+                SVG,
+                <<<SVG
+                {$open}<desc>a &amp; b &lt; c &gt; d "q" 's' ]]&gt;</desc></svg>
+                SVG,
             ],
             'non-ASCII and astral characters in a title' => [
-                "{$open}<title>Café \u{1D49C} \u{1F600} \u{2028}</title></svg>",
-                "{$open}<title>Café \u{1D49C} \u{1F600} \u{2028}</title></svg>",
+                <<<SVG
+                {$open}<title>Café \u{1D49C} \u{1F600} \u{2028}</title></svg>
+                SVG,
+                <<<SVG
+                {$open}<title>Café \u{1D49C} \u{1F600} \u{2028}</title></svg>
+                SVG,
             ],
             'non-ASCII and astral letters in an accessible label' => [
-                '<svg xmlns="' . TestCase::SVG_NAMESPACE . "\" aria-label=\"\u{CD}cono \u{1D49C}\"/>",
-                '<svg xmlns="' . TestCase::SVG_NAMESPACE . "\" aria-label=\"\u{CD}cono \u{1D49C}\"/>",
+                <<<SVG
+                <svg xmlns="{$namespace}" aria-label="\u{CD}cono \u{1D49C}"/>
+                SVG,
+                <<<SVG
+                <svg xmlns="{$namespace}" aria-label="\u{CD}cono \u{1D49C}"/>
+                SVG,
             ],
             'tab and line feed in a title' => [
-                "{$open}<title>a\tb\nc&#9;d&#10;e</title></svg>",
-                "{$open}<title>a\tb\nc\td\ne</title></svg>",
+                <<<SVG
+                {$open}<title>a\tb\nc&#9;d&#10;e</title></svg>
+                SVG,
+                <<<SVG
+                {$open}<title>a\tb\nc\td\ne</title></svg>
+                SVG,
             ],
             'whitespace references around path data' => [
-                "{$open}<path d=\"&#9;M0 0&#10;&#13;\"/></svg>",
-                "{$open}<path d=\"&#9;M0 0&#10;&#13;\"/></svg>",
+                <<<SVG
+                {$open}<path d="&#9;M0 0&#10;&#13;"/></svg>
+                SVG,
+                <<<SVG
+                {$open}<path d="&#9;M0 0&#10;&#13;"/></svg>
+                SVG,
             ],
         ];
     }
