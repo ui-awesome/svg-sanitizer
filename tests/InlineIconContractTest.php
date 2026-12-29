@@ -48,7 +48,7 @@ final class InlineIconContractTest extends TestCase
 
         self::assertSame(
             self::SVG_OPEN . '<path d="M0 0L2 3"/></svg>',
-            (new Sanitizer())->sanitize($source),
+            new Sanitizer()->sanitize($source),
             'Only the path geometry must remain.',
         );
     }
@@ -76,7 +76,7 @@ final class InlineIconContractTest extends TestCase
 
         self::assertSame(
             self::SVG_OPEN . "<title>  Train   stop  </title><desc>Line one\nLine two</desc></svg>",
-            (new Sanitizer())->sanitize($source),
+            new Sanitizer()->sanitize($source),
             'Labels must keep their spacing without a declaration or formatting.',
         );
     }

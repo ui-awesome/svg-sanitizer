@@ -37,7 +37,7 @@ final class LimitsTest extends TestCase
             'Exactly 64 declarations must fit.',
         );
         self::assertFalse(
-            $sanitizer->sanitize('<svg' . $attributes . ' xmlns:extra="urn:example:extra"/>'),
+            $sanitizer->sanitize("<svg{$attributes} xmlns:extra=\"urn:example:extra\"/>"),
             'An extra namespace binding must exceed the attribute budget.',
         );
     }
@@ -56,11 +56,11 @@ final class LimitsTest extends TestCase
         $sanitizer = new Sanitizer();
 
         self::assertIsString(
-            $sanitizer->sanitize($prefix . $suffix),
+            $sanitizer->sanitize("{$prefix}{$suffix}"),
             'Exactly 64 attributes on a child must fit.',
         );
         self::assertFalse(
-            $sanitizer->sanitize($prefix . ' extra=""' . $suffix),
+            $sanitizer->sanitize("{$prefix} extra=\"\"{$suffix}"),
             'An extra discarded attribute must exceed the per-element budget.',
         );
     }
@@ -127,12 +127,20 @@ final class LimitsTest extends TestCase
 
         self::assertSame(
             self::SVG_OPEN . '<path d="M0 0" fill="red"/></svg>',
-            $sanitizer->sanitize("{$style}<path class=\"{$atLimit}\" d=\"M0 0\"/></svg>"),
+            $sanitizer->sanitize(
+                <<<SVG
+                {$style}<path class="{$atLimit}" d="M0 0"/></svg>
+                SVG,
+            ),
             'Exactly eight class names must resolve.',
         );
         self::assertSame(
             self::SVG_OPEN . '<path d="M0 0"/></svg>',
-            $sanitizer->sanitize("{$style}<path class=\"{$atLimit}i\" d=\"M0 0\"/></svg>"),
+            $sanitizer->sanitize(
+                <<<SVG
+                {$style}<path class="{$atLimit}i" d="M0 0"/></svg>
+                SVG,
+            ),
             'A ninth class name must resolve none.',
         );
     }
@@ -164,11 +172,11 @@ final class LimitsTest extends TestCase
         $sanitizer = new Sanitizer();
 
         self::assertIsString(
-            $sanitizer->sanitize($prefix . $children . $suffix),
+            $sanitizer->sanitize("{$prefix}{$children}{$suffix}"),
             'Exactly 4,096 elements must fit.',
         );
         self::assertFalse(
-            $sanitizer->sanitize($prefix . $children . '<g/>' . $suffix),
+            $sanitizer->sanitize("{$prefix}{$children}<g/>{$suffix}"),
             'Discarded elements must count toward the document total.',
         );
     }
@@ -299,7 +307,10 @@ final class LimitsTest extends TestCase
 
     public function testStyleSheetBudgetCountsEveryStyleElement(): void
     {
+        $open = self::SVG_OPEN;
+
         $rule = '.a{fill:red}';
+
         $comment = '/*' . str_repeat('x', 65_536 - strlen($rule) - 4) . '*/';
 
         $sanitizer = new Sanitizer();
@@ -307,14 +318,18 @@ final class LimitsTest extends TestCase
         self::assertSame(
             self::SVG_OPEN . '<path d="M0 0" fill="red"/></svg>',
             $sanitizer->sanitize(
-                self::SVG_OPEN . "<style>{$rule}</style><style>{$comment}</style><path class=\"a\" d=\"M0 0\"/></svg>",
+                <<<SVG
+                {$open}<style>{$rule}</style><style>{$comment}</style><path class="a" d="M0 0"/></svg>
+                SVG,
             ),
             'Exactly 64 KiB of stylesheets must apply.',
         );
         self::assertSame(
             self::SVG_OPEN . '<path d="M0 0"/></svg>',
             $sanitizer->sanitize(
-                self::SVG_OPEN . "<style>{$rule}</style><style>{$comment} </style><path class=\"a\" d=\"M0 0\"/></svg>",
+                <<<SVG
+                {$open}<style>{$rule}</style><style>{$comment} </style><path class="a" d="M0 0"/></svg>
+                SVG,
             ),
             'One extra byte must disable every class rule.',
         );
@@ -322,7 +337,10 @@ final class LimitsTest extends TestCase
 
     public function testStyleSheetThatExhaustsTheBacktrackLimitContributesNothing(): void
     {
-        $svg = self::SVG_OPEN . '<style>/*' . str_repeat('x', 4_096) . '*/.a{fill:red}</style>'
+        $svg = self::SVG_OPEN
+            . '<style>/*'
+            . str_repeat('x', 4_096)
+            . '*/.a{fill:red}</style>'
             . '<path class="a" d="M0 0"/></svg>';
 
         $sanitizer = new Sanitizer();

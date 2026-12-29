@@ -4,7 +4,9 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
-## 0.1.2 Under development
+## 0.2.0 Under development
+
+- feat!: require PHP `8.4` and parse documents with `Dom\XMLDocument`.
 
 ## 0.1.1 December 11, 2026
 

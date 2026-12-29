@@ -61,7 +61,7 @@ final class LibxmlStateTest extends TestCase
         );
 
         try {
-            $result = (new Sanitizer())->sanitize($svg);
+            $result = new Sanitizer()->sanitize($svg);
         } finally {
             restore_error_handler();
         }

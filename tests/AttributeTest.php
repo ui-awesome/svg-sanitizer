@@ -114,7 +114,7 @@ final class AttributeTest extends TestCase
 
     private static function sanitizeAndFind(string $input, string $element): DOMElement
     {
-        $root = self::readIcon((new Sanitizer())->sanitize($input));
+        $root = self::readIcon(new Sanitizer()->sanitize($input));
 
         if ($element === 'svg') {
             return $root;

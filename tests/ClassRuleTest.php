@@ -72,7 +72,7 @@ final class ClassRuleTest extends TestCase
         $input = self::SVG_OPEN . '<style id="theme">.a{fill:red}</style>'
             . '<g id="layer" class="a" style="opacity:.5"><path class="a" id="shape" d="M0 0"/></g></svg>';
 
-        $root = self::readIcon((new Sanitizer())->sanitize($input));
+        $root = self::readIcon(new Sanitizer()->sanitize($input));
 
         $names = [];
 

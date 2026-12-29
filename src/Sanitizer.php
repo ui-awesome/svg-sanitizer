@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace uiawesome\svgsanitizer;
 
-use DOMDocument;
-use DOMElement;
-use DOMText;
+use Dom\Element;
+use Dom\Text;
+use Dom\XMLDocument;
+use DOMException;
 
 use function array_map;
 use function count;
-use function defined;
 use function explode;
 use function in_array;
 use function libxml_clear_errors;
@@ -129,7 +129,7 @@ final class Sanitizer
      * writes for a copy built with DOM: names without a prefix, `<name/>` for an element without content, and the
      * character references of {@see self::ATTRIBUTE_ESCAPES} and {@see self::TEXT_ESCAPES}.
      *
-     * @param DOMElement $source Element in the SVG namespace, or a label without a namespace.
+     * @param Element $source Element in the SVG namespace, or a label without a namespace.
      * @param string $name Local name of the source element, which the policy has accepted.
      * @param string $xml Markup written so far; the element is appended to it.
      * @param array $rules Class rules from {@see readClassRules()}.
@@ -138,7 +138,7 @@ final class Sanitizer
      * @phpstan-param array<string, array<string, array{int, string}>> $rules
      */
     private static function appendElement(
-        DOMElement $source,
+        Element $source,
         string $name,
         string &$xml,
         array $rules,
@@ -150,7 +150,7 @@ final class Sanitizer
             return;
         }
 
-        $styles = $rules === [] ? [] : self::resolveClasses($source->getAttribute('class'), $rules);
+        $styles = $rules === [] ? [] : self::resolveClasses($source->getAttribute('class') ?? '', $rules);
 
         $xml .= "<{$name}{$declaration}";
 
@@ -176,17 +176,16 @@ final class Sanitizer
         $empty = true;
 
         foreach ($source->childNodes as $child) {
-            if ($child instanceof DOMText && $child->data !== '' && StaticIconPolicy::allowsText($name)) {
+            if ($child instanceof Text && $child->data !== '' && StaticIconPolicy::allowsText($name)) {
                 $xml .= ($empty ? '>' : '') . strtr($child->data, self::TEXT_ESCAPES);
 
                 $empty = false;
             } elseif (
-                $child instanceof DOMElement
+                $child instanceof Element
                 && (
                     $child->namespaceURI === self::SVG
-                    || ($child->namespaceURI === null && StaticIconPolicy::allowsText($child->localName ?? ''))
+                    || ($child->namespaceURI === null && StaticIconPolicy::allowsText($child->localName))
                 )
-                && $child->localName !== null
                 && StaticIconPolicy::allowsChild($name, $child->localName)
             ) {
                 $xml .= $empty ? '>' : '';
@@ -267,40 +266,30 @@ final class Sanitizer
     /**
      * Parses a document that {@see XmlInput} accepted and restores the caller's libxml error state.
      *
-     * External resources, DTD validation and entity substitution are disabled. XmlInput already rejects every DTD,
-     * so these settings are defense in depth.
+     * No option that loads a DTD, validates against it or substitutes entities is set, so the parser reads no external
+     * resource; XmlInput already rejects every DTD.
      *
      * @param string $svg Document bytes accepted by {@see XmlInput::accepts()}.
      *
      * @phpstan-param non-empty-string $svg
      *
-     * @return DOMElement|null Document element, or `null` if libxml fails or reports any new diagnostic.
+     * @return Element|null Document element, or `null` if libxml fails or reports any new diagnostic.
      */
-    private static function parse(string $svg): DOMElement|null
+    private static function parse(string $svg): Element|null
     {
-        $document = new DOMDocument();
-
-        $document->resolveExternals = false;
-        $document->substituteEntities = false;
-        $document->validateOnParse = false;
-
         $buffering = libxml_use_internal_errors(true);
         $priorErrors = $buffering ? count(libxml_get_errors()) : 0;
 
-        $options = LIBXML_NONET | LIBXML_COMPACT;
-
-        // Not every PHP build defines this flag; the other settings already exclude external entities.
-        if (defined('LIBXML_NO_XXE')) {
-            $options |= LIBXML_NO_XXE;
-        }
-
         try {
-            // libxml can build a tree despite namespace errors, so any new diagnostic rejects the document.
-            if (!$document->loadXML($svg, $options) || count(libxml_get_errors()) !== $priorErrors) {
-                return null;
-            }
+            $document = XMLDocument::createFromString($svg, LIBXML_COMPACT);
 
-            return $document->documentElement;
+            // libxml can build a tree despite namespace errors, so any new diagnostic rejects the document.
+            return count(libxml_get_errors()) === $priorErrors
+                ? $document->documentElement
+                : null;
+        } catch (DOMException) {
+            // The document is not well-formed.
+            return null;
         } finally {
             if (!$buffering) {
                 libxml_use_internal_errors(false);
@@ -318,14 +307,14 @@ final class Sanitizer
      * other than `text/css`. Stylesheets of more than 64 KiB in all, or with more than 1,024 class selectors in all,
      * contribute no rule.
      *
-     * @param DOMElement $root Root element of the document.
+     * @param Element $root Root element of the document.
      *
      * @return array Declarations keyed by class name and lowercase property, each with the position of its selector
      * in document order.
      *
      * @phpstan-return array<string, array<string, array{int, string}>>
      */
-    private static function readClassRules(DOMElement $root): array
+    private static function readClassRules(Element $root): array
     {
         $sheets = [];
         $bytes = 0;
@@ -334,12 +323,12 @@ final class Sanitizer
             if (
                 $child->parentNode === $root
                 && !$child->hasAttribute('media')
-                && in_array(strtolower($child->getAttribute('type')), ['', 'text/css'], true)
+                && in_array(strtolower($child->getAttribute('type') ?? ''), ['', 'text/css'], true)
             ) {
                 $sheet = '';
 
                 foreach ($child->childNodes as $text) {
-                    if ($text instanceof DOMText) {
+                    if ($text instanceof Text) {
                         $sheet .= $text->data;
                     }
                 }

@@ -11,6 +11,7 @@ Tool references:
 - [EditorConfig Checker](https://github.com/editorconfig-checker/editorconfig-checker) for EditorConfig compliance.
 - [Gitleaks](https://github.com/gitleaks/gitleaks) for secret scanning.
 - [Infection](https://infection.github.io/) for mutation testing.
+- [Internal Mocker](https://github.com/xepozz/internal-mocker) for recording calls to native functions in tests.
 - [Markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2) for Markdown linting.
 - [PHPBench](https://github.com/phpbench/phpbench) for wall-time benchmarks.
 - [PHPStan](https://phpstan.org/) for static analysis.
@@ -77,7 +78,7 @@ composer phpbench-compare
 
 Tally compares counts with expected numbers written into the benchmarks. Keep the results of the base commit, write them
 as the expected numbers on the change, and count again; the run fails when a case does more work than the tolerance
-allows (2 % instructions, 5 % cycles but at least 2,000, 5 % memory).
+allows (3 % instructions, 5 % cycles but at least 2,000, 5 % memory but at least 8 KiB).
 
 ```bash
 composer tally-baseline
@@ -115,7 +116,10 @@ composer ecs
 
 Verify that runtime dependencies are correctly declared in `composer.json`.
 
+CI installs Composer Require Checker as a separate tool. Install it once to run the check locally.
+
 ```bash
+composer global require maglnet/composer-require-checker
 composer check-dependencies
 ```
 

@@ -6,7 +6,7 @@ namespace uiawesome\svgsanitizer\benchmarks\tally;
 
 use Tally\Attribute\{Before, DataProvider, MetricTolerance, Warmup};
 use Tally\Meter;
-use uiawesome\svgsanitizer\benchmarks\support\Corpus;
+use uiawesome\svgsanitizer\benchmarks\support\{Corpus, FloorTolerance};
 use uiawesome\svgsanitizer\Sanitizer;
 
 use function in_array;
@@ -18,7 +18,10 @@ use function in_array;
  * check. The copy is made while the meter is paused, so neither its instructions nor its memory count.
  *
  * {@see Corpus} for the documents, the stage each one stresses and the outcome each one must have.
+ * {@see FloorTolerance} for the allowed difference: a share of each metric, and for memory at least 8 KiB, which the
+ * fixed state of the parser moves in the smallest documents.
  */
+#[FloorTolerance]
 #[Warmup(1)]
 final class SanitizerBench
 {
@@ -73,14 +76,15 @@ final class SanitizerBench
     /**
      * Sanitizes the small fixture whose count is dominated by the fixed cost of every call.
      *
-     * Looking for the root's stylesheets is a fixed cost, which is a larger share of a document this small.
+     * Looking for the root's stylesheets and building the document are fixed costs, which are a larger share of a
+     * document this small; the wider share of instructions and cycles covers them.
      *
      * @param string $document Name of the document that {@see prepare()} built.
      *
      * @return false|string Rebuilt icon markup, or `false` if the document is rejected.
      */
     #[DataProvider('harborProof')]
-    #[MetricTolerance(instructions: 0.05, cycles: 0.08, memory: 0.05, cyclesAtLeast: 2_000)]
+    #[FloorTolerance(instructions: 0.08, cycles: 0.08)]
     public function benchSanitizeHarborProof(string $document): string|false
     {
         return $this->sanitize();

@@ -28,14 +28,13 @@
     "minimum-stability": "stable",
     "prefer-stable": true,
     "require": {
-        "php": "^8.3",
+        "php": "^8.4",
         "ext-dom": "*",
         "ext-libxml": "*"
     },
     "require-dev": {
         "infection/infection": "^0.35",
-        "maglnet/composer-require-checker": "^4.1",
-        "php-forge/coding-standard": "^0.3",
+        "php-forge/coding-standard": "^0.4",
         "phpbench/phpbench": "^1.7.1",
         "phpstan/extension-installer": "^1.4",
         "phpstan/phpstan": "^2.2",
@@ -43,7 +42,8 @@
         "phpstan/phpstan-strict-rules": "^2.0.3",
         "phpstan/tally": "^1.0.2",
         "phpunit/phpunit": "^12.5",
-        "ui-awesome/html-helper": "^0.7.6"
+        "ui-awesome/html-helper": "^0.7.6",
+        "xepozz/internal-mocker": "^1.4"
     },
     "autoload": {
         "psr-4": {
@@ -58,7 +58,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.2.x-dev"
+            "dev-main": "0.3.x-dev"
         }
     },
     "config": {
