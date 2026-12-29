@@ -18,5 +18,3 @@ permissions:
 jobs:
   composer-require-checker:
     uses: yii2-framework/actions/.github/workflows/composer-require-checker.yml@b502ea58339eaa47fa9a6a5245b233e70a4cde24 # v2.0.11
-    with:
-      extensions: sodium

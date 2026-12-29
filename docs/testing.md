@@ -2,9 +2,6 @@
 
 This package provides a consistent set of [Composer](https://getcomposer.org/) scripts for local validation.
 
-On PHP 8.6, install `ext-sodium` for the development tools used in CI. Composer checks all platform requirements for
-PHPUnit, PHPStan, ECS, Infection and the dependency check. The sanitizer itself still requires only DOM and libxml.
-
 Tool references:
 
 - [Actionlint](https://github.com/rhysd/actionlint) for GitHub Actions workflow linting.
@@ -119,7 +116,10 @@ composer ecs
 
 Verify that runtime dependencies are correctly declared in `composer.json`.
 
+CI installs Composer Require Checker as a separate tool. Install it once to run the check locally.
+
 ```bash
+composer global require maglnet/composer-require-checker
 composer check-dependencies
 ```
 
