@@ -100,6 +100,9 @@ publishes its comparison in the job summary and only warns.
 
 ## Coding standards (ECS)
 
+ECS uses PER Coding Style and the PHP 8.4 rules from `php-forge/coding-standard`. StyleCI uses the `recommended` preset
+with project overrides.
+
 Check coding standards without modifying files.
 
 ```bash

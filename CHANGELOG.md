@@ -6,6 +6,8 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## 0.2.1 Under development
 
+- docs: update testing documentation to include ECS coding style details.
+
 ## 0.2.0 December 29, 2026
 
 - feat!: require PHP `8.4` and parse documents with `Dom\XMLDocument`.
