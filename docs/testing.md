@@ -78,7 +78,7 @@ composer phpbench-compare
 
 Tally compares counts with expected numbers written into the benchmarks. Keep the results of the base commit, write them
 as the expected numbers on the change, and count again; the run fails when a case does more work than the tolerance
-allows (2 % instructions, 5 % cycles but at least 2,000, 5 % memory).
+allows (3 % instructions, 5 % cycles but at least 2,000, 5 % memory but at least 8 KiB).
 
 ```bash
 composer tally-baseline
