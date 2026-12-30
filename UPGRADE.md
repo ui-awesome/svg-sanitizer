@@ -13,5 +13,5 @@ Update the package and the imports of the project, here in `src` and `tests`:
 
 ```bash
 composer require ui-awesome/svg-sanitizer:^0.3
-grep -rlF --include='*.php' 'uiawesome\svgsanitizer' src tests | xargs sed -i 's/uiawesome\\svgsanitizer/uiawesome\\svg\\sanitizer/g'
+find src tests -name '*.php' -exec perl -pi -e 's/uiawesome\\svgsanitizer/uiawesome\\svg\\sanitizer/g' {} +
 ```
