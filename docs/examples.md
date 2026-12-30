@@ -14,7 +14,7 @@ The caller supplies the bytes and handles file reads and failures.
 
 declare(strict_types=1);
 
-use uiawesome\svgsanitizer\Sanitizer;
+use uiawesome\svg\sanitizer\Sanitizer;
 
 $input = file_get_contents(__DIR__ . '/icons/map.svg');
 
@@ -40,7 +40,7 @@ Unrecognized elements lose their entire subtree. An unsupported attribute is rem
 
 declare(strict_types=1);
 
-use uiawesome\svgsanitizer\Sanitizer;
+use uiawesome\svg\sanitizer\Sanitizer;
 
 $input = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">'
     . '<script>alert(1)</script>'
@@ -60,7 +60,7 @@ Accepted prefixed names are re-emitted without the prefix.
 
 declare(strict_types=1);
 
-use uiawesome\svgsanitizer\Sanitizer;
+use uiawesome\svg\sanitizer\Sanitizer;
 
 $input = '<s:svg xmlns:s="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><s:circle cx="8" cy="8" r="4"/></s:svg>';
 
@@ -79,7 +79,7 @@ and the classes are removed.
 
 declare(strict_types=1);
 
-use uiawesome\svgsanitizer\Sanitizer;
+use uiawesome\svg\sanitizer\Sanitizer;
 
 $input = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">'
     . '<style type="text/css">.st0{fill:#40B3D8;} .st1{fill-rule:evenodd;clip-rule:evenodd;fill:#F18A2A;}</style>'
@@ -104,7 +104,7 @@ or a shape is kept as an SVG label with its direct text.
 
 declare(strict_types=1);
 
-use uiawesome\svgsanitizer\Sanitizer;
+use uiawesome\svg\sanitizer\Sanitizer;
 
 $input = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">'
     . '<title xmlns="">Lantern</title><path d="M1 2L3 4"/></svg>';
@@ -123,7 +123,7 @@ A DTD, malformed XML, a different encoding, a root outside the SVG namespace, or
 
 declare(strict_types=1);
 
-use uiawesome\svgsanitizer\Sanitizer;
+use uiawesome\svg\sanitizer\Sanitizer;
 
 $input = '<!DOCTYPE svg [<!ENTITY x "y">]><svg xmlns="http://www.w3.org/2000/svg"/>';
 
@@ -140,7 +140,7 @@ The result of a successful call is stable: sanitizing it again returns the same 
 
 declare(strict_types=1);
 
-use uiawesome\svgsanitizer\Sanitizer;
+use uiawesome\svg\sanitizer\Sanitizer;
 
 $sanitizer = new Sanitizer();
 $input = '<svg xmlns="http://www.w3.org/2000/svg"><title>Map &amp; legend</title><path d="M1 2L3 4"/></svg>';

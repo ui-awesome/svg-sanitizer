@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace uiawesome\svgsanitizer\tests;
+namespace uiawesome\svg\sanitizer\tests;
 
 use PHPUnit\Framework\Attributes\{DataProviderExternal, Group};
-use uiawesome\svgsanitizer\tests\provider\XmlInputProvider;
-use uiawesome\svgsanitizer\tests\support\TestCase;
-use uiawesome\svgsanitizer\XmlInput;
+use uiawesome\svg\sanitizer\tests\provider\XmlInputProvider;
+use uiawesome\svg\sanitizer\tests\support\TestCase;
+use uiawesome\svg\sanitizer\XmlInput;
 
 /**
  * Unit tests for the {@see XmlInput} lexical pre-filter, whose verdict the XML parser would otherwise mask.

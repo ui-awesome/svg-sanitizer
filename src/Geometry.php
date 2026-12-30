@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace uiawesome\svgsanitizer;
+namespace uiawesome\svg\sanitizer;
 
 use function abs;
 use function explode;

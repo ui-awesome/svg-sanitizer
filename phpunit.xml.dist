@@ -11,7 +11,7 @@
   stopOnFailure="false"
 >
   <extensions>
-    <bootstrap class="uiawesome\svgsanitizer\tests\support\MockerExtension"/>
+    <bootstrap class="uiawesome\svg\sanitizer\tests\support\MockerExtension"/>
   </extensions>
 
   <testsuites>

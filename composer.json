@@ -42,23 +42,23 @@
         "phpstan/phpstan-strict-rules": "^2.0.3",
         "phpstan/tally": "^1.0.2",
         "phpunit/phpunit": "^12.5",
-        "ui-awesome/html-helper": "^0.7.6",
+        "ui-awesome/html-helper": "^0.9",
         "xepozz/internal-mocker": "^1.4"
     },
     "autoload": {
         "psr-4": {
-            "uiawesome\\svgsanitizer\\": "src"
+            "uiawesome\\svg\\sanitizer\\": "src"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "uiawesome\\svgsanitizer\\benchmarks\\": "benchmarks",
-            "uiawesome\\svgsanitizer\\tests\\": "tests"
+            "uiawesome\\svg\\sanitizer\\benchmarks\\": "benchmarks",
+            "uiawesome\\svg\\sanitizer\\tests\\": "tests"
         }
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.3.x-dev"
+            "dev-main": "0.4.x-dev"
         }
     },
     "config": {

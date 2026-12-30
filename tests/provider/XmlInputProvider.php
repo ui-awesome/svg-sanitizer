@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace uiawesome\svgsanitizer\tests\provider;
+namespace uiawesome\svg\sanitizer\tests\provider;
 
-use uiawesome\svgsanitizer\tests\XmlInputTest;
+use uiawesome\svg\sanitizer\tests\XmlInputTest;
 
 /**
  * Data provider for {@see XmlInputTest} test cases.

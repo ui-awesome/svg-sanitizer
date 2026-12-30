@@ -40,7 +40,7 @@
 ### Installation
 
 ```bash
-composer require ui-awesome/svg-sanitizer:^0.2
+composer require ui-awesome/svg-sanitizer:^0.3
 ```
 
 The package requires PHP `8.4` or later with the `dom` and `libxml` extensions and has no other runtime dependencies.
@@ -51,7 +51,7 @@ An application stores icons that its users upload and renders them inline. This 
 an editor class, a load handler, a script and a remote image next to the artwork.
 
 ```php
-use uiawesome\svgsanitizer\Sanitizer;
+use uiawesome\svg\sanitizer\Sanitizer;
 
 $upload = <<<SVG
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon-export" onload="track()">
@@ -165,7 +165,7 @@ Markup that class rules grow beyond 256 KiB rejects the document, like any other
 
 ## Document limits
 
-The input must be UTF-8 XML 1.0 with a single namespaced SVG root. A UTF-8 BOM and matching XML declaration are
+The input must be UTF-8 XML `1.0` with a single namespaced SVG root. A UTF-8 BOM and matching XML declaration are
 accepted. A DTD, a parser diagnostic, malformed XML, a different encoding, or a document limit violation returns
 `false`. Comments and processing instructions are discarded.
 
@@ -185,6 +185,31 @@ operations.
 Start tags are checked with PCRE before parsing. A tag with 64 attributes needs a `pcre.backtrack_limit` of at most 400,
 and a document with a tag that exceeds the configured limit returns `false`. PHP's default limit is 1,000,000.
 
+## Benchmark
+
+[![Tally](https://img.shields.io/github/actions/workflow/status/ui-awesome/svg-sanitizer/benchmark.yml?style=for-the-badge&label=Tally&logo=github)](https://github.com/ui-awesome/svg-sanitizer/actions/workflows/benchmark.yml)
+[![PHPBench](https://img.shields.io/github/actions/workflow/status/ui-awesome/svg-sanitizer/benchmark.yml?style=for-the-badge&label=PHPBench&logo=github)](https://github.com/ui-awesome/svg-sanitizer/actions/workflows/benchmark.yml)
+
+Version `0.3.0` against `0.2.0`, on the same inputs. Both ran on one Ryzen 5 5600X with PHP `8.6.0`, OPcache enabled and
+JIT disabled. Time is the PHPBench mode of ten iterations; instructions are counted by Tally under Valgrind and do not
+depend on the load of the machine.
+
+| Workload                                    | `0.2.0` (µs) | `0.3.0` (µs) |  Time | Instructions |
+| ------------------------------------------- | -----------: | -----------: | ----: | -----------: |
+| SVG document of 200 KiB, 2,789 elements     |       17,919 |       17,731 | -1.0% |        +0.0% |
+| SVG document of 58 KiB, mostly attributes   |        3,909 |        3,999 | +2.3% |        +0.0% |
+| Icon with 25 KiB of path data               |        1,627 |        1,648 | +1.3% |        +0.0% |
+| Editor export of 20 KiB, mostly discarded   |          690 |          695 | +0.9% |        +0.0% |
+| Icon of 7 KiB                               |          519 |          524 | +0.9% |        +0.0% |
+| Icon of 260 bytes                           |           26 |           26 | -0.0% |        +0.0% |
+| Document of 207 KiB, over the element limit |        1,243 |        1,233 | -0.8% |        +0.0% |
+| Document rejected for its DTD               |            1 |            1 | +2.9% |        +0.0% |
+
+Each row is one `Sanitizer::sanitize()` call with the same output in both versions. `0.3.0` renames the namespace and
+changes nothing else in the code, so the instruction counts stay the same and the time differences are noise. See the
+[methodology and results](https://github.com/ui-awesome/svg-sanitizer/blob/main/docs/benchmark.md) for all 11 cases and
+what the numbers do not show.
+
 ## Documentation
 
 Practical guides for sanitizing static SVG icons and for the package's development checks.
@@ -192,6 +217,8 @@ Practical guides for sanitizing static SVG icons and for the package's developme
 - 📚 [Installation guide](https://github.com/ui-awesome/svg-sanitizer/blob/main/docs/installation.md)
 - 💡 [Usage examples](https://github.com/ui-awesome/svg-sanitizer/blob/main/docs/examples.md)
 - 🧪 [Testing guide](https://github.com/ui-awesome/svg-sanitizer/blob/main/docs/testing.md)
+- 📊 [Benchmark](https://github.com/ui-awesome/svg-sanitizer/blob/main/docs/benchmark.md)
+- 🔄 [Upgrade guide](UPGRADE.md)
 
 ## Package information
 
@@ -209,11 +236,6 @@ Practical guides for sanitizing static SVG icons and for the package's developme
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ui-awesome/svg-sanitizer/badge?style=for-the-badge)](https://scorecard.dev/viewer/?uri=github.com/ui-awesome/svg-sanitizer)
 [![Zizmor](https://img.shields.io/github/actions/workflow/status/ui-awesome/svg-sanitizer/security.yml?style=for-the-badge&label=Zizmor&logo=github)](https://github.com/ui-awesome/svg-sanitizer/actions/workflows/security.yml)
-
-## Benchmarks
-
-[![Tally](https://img.shields.io/github/actions/workflow/status/ui-awesome/svg-sanitizer/benchmark.yml?style=for-the-badge&label=Tally&logo=github)](https://github.com/ui-awesome/svg-sanitizer/actions/workflows/benchmark.yml)
-[![PHPBench](https://img.shields.io/github/actions/workflow/status/ui-awesome/svg-sanitizer/benchmark.yml?style=for-the-badge&label=PHPBench&logo=github)](https://github.com/ui-awesome/svg-sanitizer/actions/workflows/benchmark.yml)
 
 ## Built with AI
 

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace uiawesome\svgsanitizer\tests;
+namespace uiawesome\svg\sanitizer\tests;
 
 use DOMElement;
 use PHPUnit\Framework\Attributes\{Group, TestWith};
-use uiawesome\svgsanitizer\Sanitizer;
-use uiawesome\svgsanitizer\tests\support\TestCase;
+use uiawesome\svg\sanitizer\Sanitizer;
+use uiawesome\svg\sanitizer\tests\support\TestCase;
 
 use function strlen;
 

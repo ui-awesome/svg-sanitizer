@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace uiawesome\svgsanitizer\tests\provider;
+namespace uiawesome\svg\sanitizer\tests\provider;
 
 use Closure;
-use uiawesome\svgsanitizer\Geometry;
+use uiawesome\svg\sanitizer\Geometry;
 
 /**
- * Data provider for {@see \uiawesome\svgsanitizer\tests\GeometryTest} test cases.
+ * Data provider for {@see \uiawesome\svg\sanitizer\tests\GeometryTest} test cases.
  */
 final class GeometryProvider
 {
