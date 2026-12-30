@@ -6,6 +6,8 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## 0.3.1 Under development
 
+- docs: update `UPGRADE.md` with clearer instructions.
+
 ## 0.3.0 December 30, 2026
 
 - docs: update testing documentation to include ECS coding style details.
