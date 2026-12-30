@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
+## 0.3.1 Under development
+
 ## 0.3.0 December 30, 2026
 
 - docs: update testing documentation to include ECS coding style details.
