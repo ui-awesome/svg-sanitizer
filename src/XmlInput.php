@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace uiawesome\svgsanitizer;
+namespace uiawesome\svg\sanitizer;
 
 use function preg_match;
 use function str_contains;

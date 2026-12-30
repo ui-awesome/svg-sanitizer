@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace uiawesome\svgsanitizer\tests\support;
+namespace uiawesome\svg\sanitizer\tests\support;
 
 use PHPUnit\Event\Test\{PreparationStarted, PreparationStartedSubscriber};
 use PHPUnit\Runner\Extension\{Extension, Facade, ParameterCollection};
@@ -14,9 +14,9 @@ use function getmypid;
 use function unlink;
 
 /**
- * Records the calls that `uiawesome\svgsanitizer` makes to native functions it does not import.
+ * Records the calls that `uiawesome\svg\sanitizer` makes to native functions it does not import.
  *
- * The recorded calls show which path a number took: {@see \uiawesome\svgsanitizer\Geometry} extracts a token with a
+ * The recorded calls show which path a number took: {@see \uiawesome\svg\sanitizer\Geometry} extracts a token with a
  * three-argument `substr()` call only when the number needs the exact comparison.
  */
 final class MockerExtension implements Extension
@@ -24,7 +24,7 @@ final class MockerExtension implements Extension
     /**
      * Namespace of the functions that record their calls.
      */
-    public const string SOURCE_NAMESPACE = 'uiawesome\svgsanitizer';
+    public const string SOURCE_NAMESPACE = 'uiawesome\svg\sanitizer';
 
     public function bootstrap(Configuration $configuration, Facade $facade, ParameterCollection $parameters): void
     {

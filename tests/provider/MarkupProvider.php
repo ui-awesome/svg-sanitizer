@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace uiawesome\svgsanitizer\tests\provider;
+namespace uiawesome\svg\sanitizer\tests\provider;
 
-use uiawesome\svgsanitizer\tests\InlineIconContractTest;
-use uiawesome\svgsanitizer\tests\support\TestCase;
+use uiawesome\svg\sanitizer\tests\InlineIconContractTest;
+use uiawesome\svg\sanitizer\tests\support\TestCase;
 
 /**
  * Data provider for {@see InlineIconContractTest} test cases.

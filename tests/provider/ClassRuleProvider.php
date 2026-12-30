@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace uiawesome\svgsanitizer\tests\provider;
+namespace uiawesome\svg\sanitizer\tests\provider;
 
-use uiawesome\svgsanitizer\tests\ClassRuleTest;
-use uiawesome\svgsanitizer\tests\support\TestCase;
+use uiawesome\svg\sanitizer\tests\ClassRuleTest;
+use uiawesome\svg\sanitizer\tests\support\TestCase;
 
 /**
  * Data provider for {@see ClassRuleTest} test cases.
@@ -67,7 +67,9 @@ final class ClassRuleProvider
             'leading comma in a selector list' => [
                 $style(',.a{fill:red}'),
             ],
-            'media attribute' => ['<style media="print">.a{fill:red}</style>'],
+            'media attribute' => [
+                '<style media="print">.a{fill:red}</style>',
+            ],
             'missing opening brace' => [
                 $style('.a fill:red}'),
             ],

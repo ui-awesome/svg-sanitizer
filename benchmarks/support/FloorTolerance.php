@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace uiawesome\svgsanitizer\benchmarks\support;
+namespace uiawesome\svg\sanitizer\benchmarks\support;
 
 use Attribute;
 use InvalidArgumentException;

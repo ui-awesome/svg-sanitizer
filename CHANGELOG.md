@@ -4,9 +4,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
-## 0.2.1 Under development
+## 0.3.0 Under development
 
 - docs: update testing documentation to include ECS coding style details.
+- refactor!: rename the namespace to `uiawesome\svg\sanitizer`; see `UPGRADE.md`.
 
 ## 0.2.0 December 29, 2026
 

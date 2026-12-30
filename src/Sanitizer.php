@@ -2,11 +2,9 @@
 
 declare(strict_types=1);
 
-namespace uiawesome\svgsanitizer;
+namespace uiawesome\svg\sanitizer;
 
-use Dom\Element;
-use Dom\Text;
-use Dom\XMLDocument;
+use Dom\{Element, Text, XMLDocument};
 use DOMException;
 
 use function array_map;

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace uiawesome\svgsanitizer\tests\support;
+namespace uiawesome\svg\sanitizer\tests\support;
 
 use DOMDocument;
 use DOMElement;

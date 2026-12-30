@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace uiawesome\svgsanitizer\tests;
+namespace uiawesome\svg\sanitizer\tests;
 
 use Closure;
 use PHPUnit\Framework\Attributes\{DataProviderExternal, Group};
-use uiawesome\svgsanitizer\Geometry;
-use uiawesome\svgsanitizer\tests\provider\GeometryProvider;
-use uiawesome\svgsanitizer\tests\support\{MockerExtension, TestCase};
+use uiawesome\svg\sanitizer\Geometry;
+use uiawesome\svg\sanitizer\tests\provider\GeometryProvider;
+use uiawesome\svg\sanitizer\tests\support\{MockerExtension, TestCase};
 use Xepozz\InternalMocker\MockerState;
 
 use function is_array;

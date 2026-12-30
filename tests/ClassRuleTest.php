@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace uiawesome\svgsanitizer\tests;
+namespace uiawesome\svg\sanitizer\tests;
 
 use PHPUnit\Framework\Attributes\{DataProviderExternal, Group};
-use uiawesome\svgsanitizer\Sanitizer;
-use uiawesome\svgsanitizer\tests\provider\ClassRuleProvider;
-use uiawesome\svgsanitizer\tests\support\TestCase;
+use uiawesome\svg\sanitizer\Sanitizer;
+use uiawesome\svg\sanitizer\tests\provider\ClassRuleProvider;
+use uiawesome\svg\sanitizer\tests\support\TestCase;
 
 /**
  * Contract tests for the stylesheet class rules that {@see Sanitizer} turns into presentation attributes.

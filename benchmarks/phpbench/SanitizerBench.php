@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace uiawesome\svgsanitizer\benchmarks\phpbench;
+namespace uiawesome\svg\sanitizer\benchmarks\phpbench;
 
 use Generator;
 use PhpBench\Attributes\{Assert, BeforeMethods, Iterations, ParamProviders, Revs, Warmup};
-use uiawesome\svgsanitizer\benchmarks\support\Corpus;
-use uiawesome\svgsanitizer\Sanitizer;
+use uiawesome\svg\sanitizer\benchmarks\support\Corpus;
+use uiawesome\svg\sanitizer\Sanitizer;
 
 use function array_diff;
 

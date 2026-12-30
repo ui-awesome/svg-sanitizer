@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace uiawesome\svgsanitizer\tests;
+namespace uiawesome\svg\sanitizer\tests;
 
 use DOMDocument;
 use DOMElement;
 use DOMXPath;
 use PHPUnit\Framework\Attributes\{DataProviderExternal, Group};
-use uiawesome\svgsanitizer\Sanitizer;
-use uiawesome\svgsanitizer\tests\provider\DocumentProvider;
-use uiawesome\svgsanitizer\tests\support\TestCase;
+use uiawesome\svg\sanitizer\Sanitizer;
+use uiawesome\svg\sanitizer\tests\provider\DocumentProvider;
+use uiawesome\svg\sanitizer\tests\support\TestCase;
 
 /**
  * Contract tests for the public {@see Sanitizer} API and its serialized XML.

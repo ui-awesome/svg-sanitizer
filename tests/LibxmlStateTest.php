@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace uiawesome\svgsanitizer\tests;
+namespace uiawesome\svg\sanitizer\tests;
 
 use DOMDocument;
 use ErrorException;
 use PHPUnit\Framework\Attributes\{Group, TestWith};
-use uiawesome\svgsanitizer\Sanitizer;
-use uiawesome\svgsanitizer\tests\support\TestCase;
+use uiawesome\svg\sanitizer\Sanitizer;
+use uiawesome\svg\sanitizer\tests\support\TestCase;
 
 /**
  * Contract tests for {@see Sanitizer} with the caller's libxml error settings.

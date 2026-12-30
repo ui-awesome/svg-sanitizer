@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace uiawesome\svgsanitizer\benchmarks\tally;
+namespace uiawesome\svg\sanitizer\benchmarks\tally;
 
 use Tally\Attribute\{Before, DataProvider, MetricTolerance, Warmup};
 use Tally\Meter;
-use uiawesome\svgsanitizer\benchmarks\support\{Corpus, FloorTolerance};
-use uiawesome\svgsanitizer\Sanitizer;
+use uiawesome\svg\sanitizer\benchmarks\support\{Corpus, FloorTolerance};
+use uiawesome\svg\sanitizer\Sanitizer;
 
 use function in_array;
 

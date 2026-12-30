@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace uiawesome\svgsanitizer\tests;
+namespace uiawesome\svg\sanitizer\tests;
 
 use DOMElement;
 use PHPUnit\Framework\Attributes\{DataProviderExternal, Group, TestWith};
-use UIAwesome\Html\Helper\Encode;
-use uiawesome\svgsanitizer\Sanitizer;
-use uiawesome\svgsanitizer\tests\provider\AttributeProvider;
-use uiawesome\svgsanitizer\tests\support\TestCase;
+use uiawesome\html\helper\Encode;
+use uiawesome\svg\sanitizer\Sanitizer;
+use uiawesome\svg\sanitizer\tests\provider\AttributeProvider;
+use uiawesome\svg\sanitizer\tests\support\TestCase;
 
 /**
  * Contract tests for the static attribute grammars applied by {@see Sanitizer}.
@@ -105,7 +105,7 @@ final class AttributeTest extends TestCase
 
     private static function readElement(string $element, string $attribute, string $value): DOMElement
     {
-        $attributeXml = $attribute . '="' . Encode::value($value) . '"';
+        $attributeXml = "{$attribute}=\"" . Encode::value($value) . '"';
         $start = '<svg xmlns="' . self::SVG_NAMESPACE . '"';
         $input = $element === 'svg' ? "$start $attributeXml/>" : "$start><$element $attributeXml/></svg>";
 
